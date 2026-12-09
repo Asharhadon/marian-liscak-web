@@ -4,7 +4,7 @@ titleEn: "Echoes of Juraj Jánošík in Kysuce"
 year: 2026
 yearUncertain: false
 type: clanok
-status: inpress
+status: published
 authors:
 - Liščák, Marián
 themes:
@@ -14,10 +14,12 @@ periods:
 places:
 - kysuce
 - zilina
-citation: 'LIŠČÁK, Marián: Kysucké ozveny Juraja Jánošíka. Rukopis, Kysucké múzeum, 2026.'
-editions: []
+citation: "LIŠČÁK, Marián: Novozistené kysucké ozveny Juraja Jánošíka. In: Kysuce – nezávislý týždenník Kysučanov, 2026, roč. 36 (67), č. 8 (3. 3. 2026), s. 6. ISSN 0139-5068."
+editions:
+- citation: "LIŠČÁK, Marián: Keď sa pohárik s Jánošíkovou družinou rovnal zrade. In: MY – nezávislé noviny pre vašu obec, mesto a región, 2026, roč. 6, č. 9 (10. 3. 2026), s. 6. ISSN 1335-5651."
+  url: null
+  code: BDF
 featured: false
-needsCheck: "Redakcii (CB Media / Kysuce, Pavol Stolárik) odoslané 23. 2. 2026; overiť, či a kde vyšlo (tlač Kysuce / Mojekysuce), a doplniť citáciu."
 lang: sk
 rights: verify
 fullText: false

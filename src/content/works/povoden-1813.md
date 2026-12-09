@@ -1,6 +1,6 @@
 ---
 title: Povodeň v roku 1813 ovplyvnila celé Kysuce
-year: 2024
+year: 2025
 yearUncertain: false
 type: clanok
 status: published
@@ -12,7 +12,7 @@ periods:
 - p1800
 places:
 - kysuce
-citation: 'LIŠČÁK, Marián: Traja utopení, vymyté rakvy, zničené domy a škody za tisíce zlatých: Povodeň v roku 1813 ovplyvnila celé Kysuce : Nezávislý týždenník Kysučanov. Roč. 34, č. 24. s. 7.'
+citation: 'LIŠČÁK, Marián: Traja utopení, vymyté rakvy, zničené domy a škody za tisíce zlatých: Povodeň v roku 1813 ovplyvnila celé Kysuce : Nezávislý týždenník Kysučanov. roč. 34, č. 24 (25. 6. 2025), s. 7. ISSN 0139-5068.'
 editions: []
 categoryCode: BDF
 featured: false
