@@ -14,13 +14,12 @@ periods:
 - p1800
 places:
 - krasno
-citation: "LIŠČÁK, Marián: Kysucké obce na prahu modernej doby : Krásno nad Kysucou. In: Kysuce – nezávislý týždenník Kysučanov, 2016, roč. 26, č. ?, s. ?. ISSN 0139-5068."
+citation: "LIŠČÁK, Marián: Kysucké obce na prahu modernej doby : Krásno nad Kysucou. In: Kysuce – nezávislý týždenník Kysučanov, 2016, roč. 26, č. 36, s. 10. ISSN 0139-5068."
 editions: []
 categoryCode: BDF
 container: Kysuce – nezávislý týždenník Kysučanov
 issn: 0139-5068
 featured: false
-needsCheck: "Článok odoslaný redakcii 8. 9. 2016; doplniť číslo a stranu vydania Kysúc."
 lang: sk
 rights: verify
 fullText: false
