@@ -14,7 +14,7 @@ const cur = (k: string) => route.key === k || (k === 'works' && route.key === 'w
 ---
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href={url(lang, { key: 'home' })}>{SITE.author}<small>{lang === 'sk' ? 'historik Kysúc' : T.siteTitle.split('–')[1]?.trim()}</small></a>
+    <a class="brand" href={url(lang, { key: 'home' })}><img src="/logo-dark.svg" alt="" width="42" height="42" /><span><span class="bn">{SITE.author}</span><small>{lang === 'sk' ? 'historik Kysúc' : T.siteTitle.split('–')[1]?.trim()}</small></span></a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav class="nav" id="nav" aria-label="Hlavné menu">
       <a href={url(lang, { key: 'home' })} aria-current={cur('home')}>{T.nav_home}</a>

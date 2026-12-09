@@ -1,3 +1,5 @@
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/eb-garamond/600.css';
 @import '@fontsource/alegreya/400.css';
 @import '@fontsource/alegreya/400-italic.css';
 @import '@fontsource/alegreya/500.css';
@@ -7,21 +9,23 @@
 @import '@fontsource/alegreya-sans/700.css';
 
 :root {
-  --night: #13221e;      /* nočný smrekový les – tmavé pásy */
-  --night-2: #1c302a;
-  --on-dark: #e8eeea;
-  --on-dark-muted: #9fb0a9;
-  --river-light: #9cc3d8;
+  --night: #0b2a3f;      /* hlbina – tmavé pásy */
+  --night-2: #12384f;
+  --on-dark: #eef4f7;
+  --on-dark-muted: #9db5c6;
+  --river-light: #7cc6dc;
   --card: #ffffff;
   --radius: 14px;
-  --paper: #f3f5f2;
-  --paper-2: #e8ede9;
-  --ink: #1b2624;
-  --muted: #5a6863;
-  --spruce: #2e5a4c;     /* smrekový les Beskýd */
-  --river: #2f6283;      /* sivomodrá Kysuca */
-  --seal: #8a2d3b;       /* pečatný vosk – len drobné akcenty */
-  --rule: #d3dad5;
+  --paper: #eef4f7;
+  --paper-2: #e0eaf0;
+  --ink: #10202b;
+  --muted: #536676;
+  --spruce: #0e5c82;     /* morská modrá – hlavná farba */
+  --river: #0e5c82;      /* odkazy */
+  --seal: #9a6a1f;       /* piesok/mosadz – len drobné akcenty */
+  --sand: #d4b072;
+  --rule: #cfdce4;
+  --display: 'EB Garamond', Garamond, Georgia, serif;
   --serif: 'Alegreya', Georgia, serif;
   --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
   --measure: 40rem;
@@ -57,7 +61,7 @@ p { margin: 0 0 var(--s4); }
 .nav > a:hover, .nav summary:hover, .nav details[open] summary { background: var(--paper-2); }
 .nav a[aria-current='page'] { color: var(--spruce); font-weight: 700; }
 .nav details { position: relative; }
-.panel { position: absolute; top: calc(100% + .35rem); left: 0; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: var(--s4) var(--s5); min-width: 17rem; box-shadow: 0 12px 30px -18px rgba(28, 40, 38, .45); }
+.panel { position: absolute; top: calc(100% + .35rem); left: 0; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: var(--s4) var(--s5); min-width: 17rem; box-shadow: 0 12px 30px -18px rgba(11, 42, 63, .45); }
 .panel h4 { font-family: var(--sans); font-size: .85rem; font-weight: 500; color: var(--muted); margin: var(--s3) 0 var(--s1); }
 .panel h4:first-child { margin-top: 0; }
 .panel ul { list-style: none; margin: 0; padding: 0; }
@@ -88,7 +92,7 @@ p { margin: 0 0 var(--s4); }
 @media (max-width: 900px) { .hero { grid-template-columns: 1fr; padding-top: var(--s6); } .map { min-height: 22rem; } }
 .leaflet-container { font-family: var(--sans); }
 .leaflet-tile-pane { filter: grayscale(.85) sepia(.12) hue-rotate(60deg) brightness(1.04) contrast(.92); }
-.pin { background: var(--river); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(28, 40, 38, .35); color: #fff; font: 700 11px/1 var(--sans); display: grid; place-items: center; }
+.pin { background: var(--river); border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(11, 42, 63, .35); color: #fff; font: 700 11px/1 var(--sans); display: grid; place-items: center; }
 .pin.region { background: var(--spruce); border-radius: 4px; }
 .pin.okolie { background: #fff; color: var(--river); border-color: var(--river); }
 .leaflet-popup-content { font-size: .95rem; margin: .7rem .9rem; }
@@ -160,7 +164,7 @@ p { margin: 0 0 var(--s4); }
 .prose { max-width: var(--measure); }
 .prose p { text-align: left; hyphens: auto; }
 .prose h2, .prose h3 { margin-top: var(--s6); }
-.prose blockquote { margin: var(--s4) 0; padding-left: var(--s4); border-left: 3px solid var(--rule); color: #33403d; font-style: italic; }
+.prose blockquote { margin: var(--s4) 0; padding-left: var(--s4); border-left: 3px solid var(--rule); color: #24394a; font-style: italic; }
 .prose .footnotes, .prose section[data-footnotes] { font-size: .9rem; border-top: 1px solid var(--rule); margin-top: var(--s6); padding-top: var(--s3); color: var(--muted); }
 .prose sup a { text-decoration: none; }
 .editions { font-size: .98rem; padding-left: 1.1rem; }
@@ -169,10 +173,10 @@ p { margin: 0 0 var(--s4); }
 /* ---------- knihy ---------- */
 .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--s6) var(--s5); }
 .book a { text-decoration: none; color: var(--ink); }
-.cover { aspect-ratio: 2 / 3; border-radius: 2px 6px 6px 2px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s5) var(--s4); color: #f4f6f3; box-shadow: inset 6px 0 0 rgba(0, 0, 0, .18), 0 14px 24px -18px rgba(28, 40, 38, .7); margin-bottom: var(--s3); }
+.cover { aspect-ratio: 2 / 3; border-radius: 2px 6px 6px 2px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s5) var(--s4); color: #eef4f7; box-shadow: inset 6px 0 0 rgba(0, 0, 0, .18), 0 14px 24px -18px rgba(11, 42, 63, .7); margin-bottom: var(--s3); }
 .cover .ct { font-size: 1.35rem; line-height: 1.15; font-weight: 500; }
 .cover .ca { font-family: var(--sans); font-size: .9rem; opacity: .85; }
-.cover.c0 { background: var(--spruce); } .cover.c1 { background: var(--river); } .cover.c2 { background: #3f4b3a; } .cover.c3 { background: var(--seal); } .cover.c4 { background: #4a5a66; }
+.cover.c0 { background: var(--spruce); } .cover.c1 { background: var(--river); } .cover.c2 { background: #23506b; } .cover.c3 { background: var(--seal); } .cover.c4 { background: #3d5a6e; }
 .cover.img { padding: 0; } .cover.img img { width: 100%; height: 100%; object-fit: cover; }
 .book .bt { font-size: 1.05rem; line-height: 1.3; }
 .book .bm { font-family: var(--sans); font-size: .9rem; color: var(--muted); }
@@ -234,7 +238,7 @@ p { margin: 0 0 var(--s4); }
 .searchbar input:focus { outline: none; }
 .searchbar:focus-within { outline: 3px solid var(--river-light); outline-offset: 2px; }
 .searchbar button { font: 700 1rem var(--sans); background: var(--spruce); color: var(--on-dark); border: 0; border-radius: 8px; padding: .75rem 1.25rem; cursor: pointer; }
-.searchbar button:hover { background: #24493e; }
+.searchbar button:hover { background: #0a4563; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: var(--s4); font-family: var(--sans); }
 .chip { display: inline-block; padding: .35rem .85rem; border-radius: 999px; border: 1px solid var(--on-dark-muted); color: var(--on-dark) !important; text-decoration: none; font-size: .92rem; }
 .chip:hover { background: rgba(255,255,255,.1); }
@@ -244,7 +248,7 @@ p { margin: 0 0 var(--s4); }
 .map.dark .pin { background: var(--river-light); color: var(--night); border-color: var(--night); }
 .map.dark .pin.region { background: var(--on-dark); }
 .map.dark .pin.okolie { background: transparent; color: var(--river-light); border-color: var(--river-light); }
-.map.dark .leaflet-control-attribution { background: rgba(19,34,30,.7); color: var(--on-dark-muted); }
+.map.dark .leaflet-control-attribution { background: rgba(11,42,63,.7); color: var(--on-dark-muted); }
 .map.dark .leaflet-control-attribution a { color: var(--river-light); }
 @media (max-width: 900px) { .hero2 { grid-template-columns: 1fr; gap: var(--s5); padding-top: var(--s5); padding-bottom: var(--s6); } .hero2 .map { min-height: 18rem; } }
 
@@ -315,7 +319,7 @@ a.pill:hover { border-color: var(--river); color: var(--river); }
 .cite-box .lbl { font-family: var(--sans); font-weight: 700; color: var(--spruce); font-size: .9rem; margin-bottom: var(--s2); }
 .btn { border-radius: 8px; font-weight: 700; padding: .5rem 1rem; }
 .btn.primary { background: var(--spruce); color: var(--on-dark); }
-.btn.primary:hover { background: #24493e; }
+.btn.primary:hover { background: #0a4563; }
 .note { border-radius: var(--radius); }
 .filters { border-radius: var(--radius); background: var(--card); border: 1px solid var(--rule); }
 .filters select, .filters input { border-radius: 8px; }
@@ -341,3 +345,10 @@ main > .wrap > .page-head .btn { color: var(--on-dark); border-color: var(--on-d
 .langdrop a { display: block; padding: .35rem .7rem; color: var(--on-dark); text-decoration: none; border-radius: 6px; }
 .langdrop a:hover, .langdrop a[aria-current='true'] { background: var(--on-dark); color: var(--night); }
 @media (max-width: 800px) { .langdrop { margin: var(--s2) 0 0; } .langdrop ul { position: static; margin-top: .4rem; } }
+
+/* ---------- značka: pečať ML + meno (EB Garamond) ---------- */
+.brand { display: flex; align-items: center; gap: .7rem; }
+.brand img { width: 2.6rem; height: 2.6rem; flex: none; }
+.brand .bn { font-family: var(--display); font-weight: 500; font-size: 1.55rem; letter-spacing: -.005em; line-height: 1; color: var(--on-dark); }
+.brand small { margin-top: .2rem; letter-spacing: .02em; }
+.hero2 h1, .page-head h1 { font-family: var(--display); font-weight: 500; }
