@@ -331,3 +331,13 @@ main > .wrap > .page-head p { color: var(--on-dark-muted); }
 main > .wrap > .page-head a:not(.btn) { color: var(--river-light); }
 main > .wrap > .page-head .btn { color: var(--on-dark); border-color: var(--on-dark-muted); }
 .cv main > .wrap > .page-head { margin-bottom: var(--s5); }
+
+/* Prepínač jazykov – rozbaľovací zoznam (5 jazykov) */
+.langdrop { position: relative; margin-left: var(--s3); font-family: var(--sans); font-size: .85rem; }
+.langdrop summary { list-style: none; cursor: pointer; border: 1px solid var(--on-dark-muted); border-radius: 999px; padding: .2rem .8rem; font-weight: 700; color: var(--on-dark); }
+.langdrop summary::-webkit-details-marker { display: none; }
+.langdrop summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.langdrop ul { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; margin: 0; padding: .3rem; list-style: none; min-width: 9rem; background: var(--night); border: 1px solid var(--on-dark-muted); border-radius: 8px; }
+.langdrop a { display: block; padding: .35rem .7rem; color: var(--on-dark); text-decoration: none; border-radius: 6px; }
+.langdrop a:hover, .langdrop a[aria-current='true'] { background: var(--on-dark); color: var(--night); }
+@media (max-width: 800px) { .langdrop { margin: var(--s2) 0 0; } .langdrop ul { position: static; margin-top: .4rem; } }

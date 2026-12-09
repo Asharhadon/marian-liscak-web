@@ -62,9 +62,12 @@ const cur = (k: string) => route.key === k || (k === 'works' && route.key === 'w
       <a href={url(lang, { key: 'books' })} aria-current={cur('books')}>{T.nav_books}</a>
       <a href={url(lang, { key: 'about' })} aria-current={cur('about')}>{T.nav_about}</a>
       <a href={url(lang, { key: 'search' })} aria-current={cur('search')}>{T.nav_search}</a>
-      <span class="langs" aria-label={T.lang_switch}>
-        {LANGS.map(l => <a href={altRoutes?.[l] ?? url(l, route)} hreflang={l} lang={l} title={LANG_NAMES[l]} aria-current={l === lang ? 'true' : undefined}>{LANG_SHORT[l]}</a>)}
-      </span>
+      <details class="langdrop">
+        <summary aria-label={T.lang_switch}>{LANG_SHORT[lang]}</summary>
+        <ul>
+          {LANGS.map(l => <li><a href={altRoutes?.[l] ?? url(l, route)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}>{LANG_NAMES[l]}</a></li>)}
+        </ul>
+      </details>
     </nav>
   </div>
 </header>

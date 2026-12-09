@@ -2,7 +2,7 @@ import { SITE } from '../site.config';
 
 export type Lang = 'sk' | 'en' | 'hu' | 'pl' | 'de';
 export const ALL_LANGS: Lang[] = ['sk', 'en', 'hu', 'pl', 'de'];
-export const LANGS: Lang[] = (['sk', 'en', SITE.third].filter(Boolean)) as Lang[];
+export const LANGS: Lang[] = ALL_LANGS;
 export const LANG_NAMES: Record<Lang, string> = { sk: 'Slovensky', en: 'English', hu: 'Magyar', pl: 'Polski', de: 'Deutsch' };
 export const LANG_SHORT: Record<Lang, string> = { sk: 'SK', en: 'EN', hu: 'HU', pl: 'PL', de: 'DE' };
 
