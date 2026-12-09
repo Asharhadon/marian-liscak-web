@@ -1,10 +1,10 @@
 ---
-title: "Keď kuruci Kysuce bránili, alebo rok 1683 na Kysuciach"
+title: "Keď kuruci Kysuce strážili, alebo rok 1683 na Kysuciach a litovský vpád"
 titleEn: "When the Kuruc Defended Kysuce: the Year 1683"
 year: 2026
 yearUncertain: false
 type: clanok
-status: manuscript
+status: inpress
 authors:
 - Liščák, Marián
 themes:
@@ -15,9 +15,10 @@ places:
 - kysuce
 - cadca
 - kysucke-nove-mesto
-citation: 'LIŠČÁK, Marián: Keď kuruci Kysuce bránili, alebo rok 1683 na Kysuciach. Rukopis, Kysucké múzeum, 2026.'
+citation: 'LIŠČÁK, Marián: Keď kuruci Kysuce strážili, alebo rok 1683 na Kysuciach a litovský vpád. Rukopis, Kysucké múzeum, 2026.'
 editions: []
 featured: false
+needsCheck: "Redakcii (CB Media / Kysuce, Mojekysuce) odoslané v piatok pred 9. 12. 2026; overiť, či a kde vyšlo, a doplniť odkaz."
 lang: sk
 rights: verify
 fullText: false
