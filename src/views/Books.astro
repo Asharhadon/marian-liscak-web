@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import { PUBLIC, titleOf } from '../lib/data';
+import fs from 'node:fs';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const books = PUBLIC.filter(w => w.type === 'kniha').sort((a, b) => b.year - a.year);
+const cover = (id: string) => fs.existsSync(`public/covers/${id}.webp`) ? `/covers/${id}.webp` : fs.existsSync(`public/covers/${id}.jpg`) ? `/covers/${id}.jpg` : null;
+---
+<Base lang={lang} route={{ key: 'books' }} title={T.nav_books}>
+  <div class="wrap">
+    <header class="page-head"><h1>{T.nav_books}</h1><p>{T.books_intro}</p></header>
+    <div class="books">
+      {books.map((b, i) => {
+        const c = cover(b.id);
+        return (
+          <article class="book"><a href={url(lang, { key: 'work', id: b.id })}>
+            {c ? <div class="cover img"><img src={c} alt="" loading="lazy" /></div>
+               : <div class={`cover c${i % 5}`} aria-hidden="true"><span class="ct" lang="sk">{b.title.split(/ – |: |\. /)[0]}</span><span class="ca">{b.authors.map(a => a.split(',')[0]).join(', ')} · {b.year}</span></div>}
+            <div class="bt">{titleOf(b, lang)}</div>
+            <div class="bm">{b.year}{b.publisher ? `, ${b.publisher}` : ''}{b.pagesTotal ? `, ${b.pagesTotal} s.` : ''}</div>
+          </a></article>);
+      })}
+    </div>
+  </div>
+</Base>

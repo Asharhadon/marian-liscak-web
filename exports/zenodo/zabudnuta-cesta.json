@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Zabudnutá cesta",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>V súčasnosti všeobecne rezonuje na Kysuciach očakávanie spustenia výstavby diaľnice, ktorá okrem vytúženého odbremenenia dopravy prinesie bezpochyby aj významný rozvoj celého tohto regiónu. Kysuce boli vždy dôležitým tranzitným pohraničným regiónom a výstavby veľkých komunikačných projektov zásadne prispeli k ich rozvoju. Či už to bola stoličná hradská cesta v prvej polovici 19. storočia alebo Košicko-bohumínska železnica v druhej polovici 19. storočia. Dnes si však rozpovieme príbeh o ceste, ktorá sa vlastne napriek plánom nikdy nepostavila, pričom v prípade realizácie mohla mať významnejší…</p><p><em>EN:</em> The Forgotten Road. English translation: https://marian-liscak-web.vercel.app/en/works/zabudnuta-cesta/</p>",
+    "publication_date": "2025-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/zabudnuta-cesta/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://www.mojekysuce.sk/clanky-a-komentare/zabudnuta-cesta",
+        "relation": "isVersionOf",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: O zabudnutej ceste na Kysuciach, ktorá sa napriek plánom nikdy nepostavila (20. storočie). Dostupné na internete: < https://www.mojekysuce.sk/clanky-a-komentare/zabudnuta-cesta>."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "zabudnuta-cesta.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

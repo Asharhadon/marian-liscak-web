@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Pomenovanie Kysúc vo svetle archívnych dokumentov na prahu modernej doby",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Dnes sa na Kysuce pozeráme ako na jednoliaty presne ohraničený región. Hlbšie sa možno nezamýšľame nad tým, ako svoju „Kysuckosť“ asi vnímali naši predkovia. Málo koho by tak možno napadlo, že v minulosti do hraníc medzi regiónmi vstupovali aj veľmi dôležité hranice feudálnych panstiev, pod ktoré spadali. Tie mali pritom celkom zásadný vplyv na vývoj sociálnych pomerov a života v nich. Za stáročia existencie týchto feudálnych panstiev a ich napojenia na ich správne centrá, do ktorých chodili poddaní s veľkou časťou svojej administratívy, sa tak vytvárali drobnejšie subregionálne špecifiká a…</p><p><em>EN:</em> The Name “Kysuce” in Archival Documents on the Threshold of the Modern Era. English translation: https://marian-liscak-web.vercel.app/en/works/pomenovanie-kysuc/</p>",
+    "publication_date": "2024-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/pomenovanie-kysuc/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://www.mojekysuce.sk/clanky-a-komentare/pomenovanie-kysuc-vo-svetle-archivnych-dokumentov-na-prahu-modernej-doby",
+        "relation": "isVersionOf",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Pomenovanie Kysúc vo svetle archívnych dokumentov na prahu modernej doby < https://www.mojekysuce.sk/clanky-a-komentare/pomenovanie-kysuc-vo-svetle-archivnych-dokumentov-na-prahu-modernej-doby>."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "pomenovanie-kysuc.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { url, t, type Lang, type Route } from '../i18n/ui';
+import { PUBLIC, THEMES, PERIODS, PLACES, label, placeName } from '../lib/data';
+const { lang, kind, id } = Astro.props as { lang: Lang; kind: 'theme' | 'period' | 'type' | 'place'; id: string };
+const T = t(lang);
+const works = PUBLIC.filter(w => kind === 'theme' ? w.themes.includes(id) : kind === 'period' ? w.periods.includes(id) : kind === 'type' ? w.type === id : w.places.includes(id));
+const name = kind === 'theme' ? label(lang, 'themes', id) : kind === 'period' ? label(lang, 'periods', id) : kind === 'type' ? label(lang, 'types', id) : placeName(id);
+const pre = kind === 'theme' ? T.of_theme : kind === 'period' ? T.of_period : kind === 'place' ? T.of_place : T.by_type;
+const filterKey = { theme: 'theme', period: 'period', type: 'type', place: 'place' }[kind];
+const route: Route = { key: kind, id };
+---
+<Base lang={lang} route={route} title={name}>
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href={url(lang, { key: 'works' })}>{T.all_works}</a> / {pre}</nav>
+    <header class="page-head">
+      <h1 lang={kind === 'place' ? 'sk' : undefined}>{name}</h1>
+      {kind === 'theme' && <p class="muted" lang="sk">{THEMES[id].hint}</p>}
+      <p class="sans">{T.works_count(works.length)} · <a href={`${url(lang, { key: 'works' })}?${filterKey}=${id}`}>{T.refine}</a></p>
+    </header>
+    <WorkList lang={lang} works={works} />
+  </div>
+</Base>

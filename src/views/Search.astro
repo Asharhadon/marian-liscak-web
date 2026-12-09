@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n/ui';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+---
+<Base lang={lang} route={{ key: 'search' }} title={T.nav_search}>
+  <Fragment slot="head"><link href="/pagefind/pagefind-ui.css" rel="stylesheet" /></Fragment>
+  <div class="wrap">
+    <header class="page-head"><h1>{T.nav_search}</h1><p>{T.search_intro}</p></header>
+    <div id="search" class="measure" style="max-width:52rem"></div>
+  </div>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.PagefindUI) new PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true });
+      else document.getElementById('search').textContent = 'Vyhľadávanie funguje po spustení buildu (npm run build).';
+    });
+  </script>
+  <style is:global>
+    #search { --pagefind-ui-scale: 1; --pagefind-ui-primary: var(--spruce); --pagefind-ui-text: var(--ink); --pagefind-ui-background: #fff; --pagefind-ui-border: var(--rule); --pagefind-ui-font: var(--sans); }
+  </style>
+</Base>

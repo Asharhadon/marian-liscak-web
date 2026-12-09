@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Krach Čadčianskej sporiteľne v roku 1885",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Dnes už úplne zabudnutý príbeh z dejín tohto mestečka v 19. storočí nám pomáhajú aspoň sčasti rekonštruovať vtedajšie noviny. Prvá správa o krachu Čadčianskej sporiteľne sa objavila v Považskom liste koncom septembra 1885. V celej Trenčianskej stolici sa vtedy začali riešiť udalosti a okolnosti toho, čo sa vlastne v Čadci stalo. Škandál podľa novín prepukol už začiatkom septembra. Zistilo sa, že majitelia tamojšej sporiteľne celé roky spreneverovali peniaze svojich klientov a zničili tak údajne stovky ľudských existencií v regióne. Autor článku sa vtedy zamýšľal nad novými pomermi v…</p><p><em>EN:</em> The Collapse of the Čadca Savings Bank in 1885. English translation: https://marian-liscak-web.vercel.app/en/works/krach-sporitelne/</p>",
+    "publication_date": "2026-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/krach-sporitelne/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://www.mojekysuce.sk/clanky-a-komentare/krach-cadcianskej-sporitelne-v-roku-1885",
+        "relation": "isVersionOf",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Krach Čadčianskej sporiteľne v roku 1885 [online]. In Mojekysuce.sk, 2026. Dostupné na internete: <https://www.mojekysuce.sk/clanky-a-komentare/krach-cadcianskej-sporitelne-v-roku-1885>."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "krach-sporitelne.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

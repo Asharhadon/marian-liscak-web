@@ -1,0 +1,70 @@
+---
+import { LANGS, LANG_SHORT, LANG_NAMES, url, t, type Lang, type Route } from '../i18n/ui';
+import { PUBLIC, PLACES, THEMES, PERIODS, TYPES, label, byPlace } from '../lib/data';
+import { SITE } from '../site.config';
+interface Props { lang: Lang; route: Route; altRoutes?: Partial<Record<Lang, string>>; }
+const { lang, route, altRoutes } = Astro.props;
+const T = t(lang);
+const n = (f: (w: any) => boolean) => PUBLIC.filter(f).length;
+const typeOrder = ['studia', 'kapitola', 'clanok', 'edicia', 'kniha', 'video'];
+const places = Object.entries(PLACES).map(([k, v]) => ({ k, ...v, n: byPlace(k).length })).filter(p => p.n > 0).sort((a, b) => a.sk.localeCompare(b.sk, 'sk'));
+const kysuce = places.filter(p => p.group === 'obec');
+const half = Math.ceil(kysuce.length / 2);
+const cur = (k: string) => route.key === k || (k === 'works' && route.key === 'work') ? 'page' : undefined;
+---
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href={url(lang, { key: 'home' })}>{SITE.author}<small>{lang === 'sk' ? 'historik Kysúc' : T.siteTitle.split('–')[1]?.trim()}</small></a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Hlavné menu">
+      <a href={url(lang, { key: 'home' })} aria-current={cur('home')}>{T.nav_home}</a>
+      <details>
+        <summary>{T.nav_works}</summary>
+        <div class="panel">
+          <h4>{T.by_type}</h4>
+          <ul>
+            {typeOrder.map(ty => n(w => w.type === ty) > 0 && <li><a href={url(lang, { key: 'type', id: ty })}>{label(lang, 'types', ty)}<span class="n">{n(w => w.type === ty)}</span></a></li>)}
+            <li><a href={url(lang, { key: 'works' })}><strong>{T.all_works}</strong><span class="n">{PUBLIC.length}</span></a></li>
+          </ul>
+          <h4>{T.by_theme}</h4>
+          <ul>
+            {Object.keys(THEMES).map(k => <li><a href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}<span class="n">{n(w => w.themes.includes(k))}</span></a></li>)}
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>{T.nav_places}</summary>
+        <div class="panel mega">
+          <div>
+            <h4>{T.region}</h4>
+            <ul>{kysuce.slice(0, half).map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+          </div>
+          <div>
+            <h4 aria-hidden="true">&nbsp;</h4>
+            <ul>{kysuce.slice(half).map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+          </div>
+          <div>
+            <h4>{T.regions}</h4>
+            <ul>{places.filter(p => p.group === 'region').map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+            <h4>{T.surroundings}</h4>
+            <ul>{places.filter(p => p.group === 'okolie').map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+          </div>
+          <div class="maplink"><a href={url(lang, { key: 'places' })}>{T.map_link}</a></div>
+        </div>
+      </details>
+      <details>
+        <summary>{T.nav_periods}</summary>
+        <div class="panel">
+          <ul>{Object.keys(PERIODS).map(k => <li><a href={url(lang, { key: 'period', id: k })}>{label(lang, 'periods', k)}<span class="n">{n(w => w.periods.includes(k))}</span></a></li>)}</ul>
+        </div>
+      </details>
+      <a href={url(lang, { key: 'videos' })} aria-current={cur('videos')}>{T.nav_videos}</a>
+      <a href={url(lang, { key: 'books' })} aria-current={cur('books')}>{T.nav_books}</a>
+      <a href={url(lang, { key: 'about' })} aria-current={cur('about')}>{T.nav_about}</a>
+      <a href={url(lang, { key: 'search' })} aria-current={cur('search')}>{T.nav_search}</a>
+      <span class="langs" aria-label={T.lang_switch}>
+        {LANGS.map(l => <a href={altRoutes?.[l] ?? url(l, route)} hreflang={l} lang={l} title={LANG_NAMES[l]} aria-current={l === lang ? 'true' : undefined}>{LANG_SHORT[l]}</a>)}
+      </span>
+    </nav>
+  </div>
+</header>

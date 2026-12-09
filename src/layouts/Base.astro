@@ -1,0 +1,61 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import { LANGS, url, t, type Lang, type Route } from '../i18n/ui';
+import { SITE } from '../site.config';
+interface Props { lang: Lang; route: Route; title?: string; description?: string; head?: any; noindex?: boolean; altRoutes?: Partial<Record<Lang, string>>; }
+const { lang, route, title, description, noindex, altRoutes } = Astro.props;
+const T = t(lang);
+const fullTitle = title ? `${title} | ${SITE.author}` : T.siteTitle;
+const desc = description || T.tagline;
+const alt = (l: Lang) => altRoutes?.[l] ?? url(l, route);
+const canonical = new URL(alt(lang), SITE.url).href;
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <link rel="canonical" href={canonical} />
+  {LANGS.map(l => <link rel="alternate" hreflang={l} href={new URL(alt(l), SITE.url).href} />)}
+  <link rel="alternate" hreflang="x-default" href={new URL(alt('sk'), SITE.url).href} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={lang} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">{T.skip}</a>
+  <Nav lang={lang} route={route} altRoutes={altRoutes} />
+  <main id="main" data-pagefind-body={route.key === 'work' || route.key === 'about' ? '' : undefined}>
+    <slot />
+  </main>
+  <footer class="site-foot">
+    <div class="wrap">
+      <span>{T.footer}</span>
+      <span>
+        <a href={SITE.youtubeUrl}>YouTube</a>
+        {SITE.orcid && <> · <a href={`https://orcid.org/${SITE.orcid}`}>ORCID</a></>}
+        {SITE.academia && <> · <a href={SITE.academia}>Academia.edu</a></>}
+      </span>
+    </div>
+  </footer>
+  <script>
+    // Zavrie otvorené rozbaľovacie menu pri kliknutí mimo neho alebo klávesom Esc
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('.nav details[open]').forEach((d) => { if (!d.contains(e.target as Node)) d.removeAttribute('open'); });
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') document.querySelectorAll('.nav details[open]').forEach((d) => d.removeAttribute('open')); });
+    document.querySelectorAll('.nav details').forEach((d) => d.addEventListener('toggle', () => {
+      if ((d as HTMLDetailsElement).open) document.querySelectorAll('.nav details[open]').forEach((o) => { if (o !== d) o.removeAttribute('open'); });
+    }));
+    const tg = document.querySelector('.menu-toggle'); const nav = document.querySelector('.nav');
+    tg?.addEventListener('click', () => { nav?.classList.toggle('open'); tg.setAttribute('aria-expanded', String(nav?.classList.contains('open'))); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from '../components/Map.astro';
+import WorkList from '../components/WorkList.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import { PUBLIC, THEMES, PERIODS, label, titleOf } from '../lib/data';
+import { SITE } from '../site.config';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const latest = PUBLIC.filter(w => w.status === 'published' && w.type !== 'ina').slice(0, 7);
+const featured = PUBLIC.filter(w => w.featured && w.type !== 'kniha').slice(0, 8);
+const pc = Object.keys(PERIODS).map(k => ({ k, n: PUBLIC.filter(w => w.periods.includes(k)).length }));
+const max = Math.max(...pc.map(p => p.n));
+---
+<Base lang={lang} route={{ key: 'home' }}>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>{SITE.author}</h1>
+        <p class="tagline">{T.tagline}</p>
+        <p class="lead">{T.intro}</p>
+        <p class="sans"><a href={url(lang, { key: 'works' })}>{T.all_works}</a> ({PUBLIC.length}) &nbsp; <a href={url(lang, { key: 'books' })}>{T.nav_books}</a> &nbsp; <a href={SITE.youtubeUrl}>{T.channel}</a></p>
+      </div>
+      <div><Map lang={lang} /></div>
+    </section>
+
+    <section class="section">
+      <h2>{T.periods}</h2>
+      <div class="timeline">
+        {pc.map(p => <a href={url(lang, { key: 'period', id: p.k })}><strong>{label(lang, 'periods', p.k)}</strong>{T.works_count(p.n)}<div class="bar" style={`width:${Math.max(8, (p.n / max) * 100)}%`}></div></a>)}
+      </div>
+    </section>
+
+    <section class="section cols">
+      <div>
+        <h2>{T.latest}</h2>
+        <WorkList lang={lang} works={latest} compact />
+      </div>
+      <div>
+        <h2>{T.featured}</h2>
+        <WorkList lang={lang} works={featured} compact />
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>{T.themes}</h2>
+      <ul class="topics">
+        {Object.keys(THEMES).map(k => <li><a href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}</a> <span class="muted sans">({PUBLIC.filter(w => w.themes.includes(k)).length})</span><span class="hint" lang="sk">{THEMES[k].hint}</span></li>)}
+      </ul>
+    </section>
+  </div>
+</Base>

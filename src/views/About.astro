@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import cv from '../data/cv.json';
+import { SITE } from '../site.config';
+import { PUBLIC } from '../lib/data';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const L = (o: any) => (lang === 'sk' ? o.sk : o.en);
+const Y = (o: any) => (lang === 'sk' ? o.years : o.yearsEn || o.years);
+const counts = { kniha: PUBLIC.filter(w => w.type === 'kniha').length, studia: PUBLIC.filter(w => ['studia', 'kapitola'].includes(w.type)).length, clanok: PUBLIC.filter(w => w.type === 'clanok').length };
+---
+<Base lang={lang} route={{ key: 'about' }} title={T.nav_about}>
+  <div class="wrap cv">
+    <header class="page-head">
+      <h1>{SITE.authorFull}</h1>
+      <p>{T.intro}</p>
+    </header>
+    <div class="cols">
+      <div>
+        <h2>{T.profiles}</h2>
+        <ul class="sans">
+          {SITE.orcid ? <li>ORCID: <a href={`https://orcid.org/${SITE.orcid}`}>{SITE.orcid}</a></li> : null}
+          <li><a href={SITE.academia}>Academia.edu</a></li>
+          <li><a href={SITE.youtubeUrl}>YouTube – Zabudnuté dejiny Kysúc</a></li>
+          <li><a href={SITE.spbd}>Spolok priateľov Bystrickej doliny</a></li>
+          <li><a href={url(lang, { key: 'bibliography' })}>{T.bibliography}</a> · <a href="/bibliografia.bib" download>BibTeX</a></li>
+        </ul>
+        {SITE.email && <><h2>{T.contact}</h2><p class="sans"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></>}
+      </div>
+      <div class="sans muted">
+        <p style="font-size:2.4rem;font-family:var(--serif);color:var(--ink);line-height:1.1;margin:0">{counts.kniha} · {counts.studia} · {counts.clanok}</p>
+        <p>{lang === 'sk' ? 'kníh · štúdií a kapitol · populárnych článkov' : 'books · studies and chapters · popular articles'}</p>
+      </div>
+    </div>
+    <section class="section"><h2>{T.education}</h2><dl>{cv.education.map(e => <><dt>{Y(e)}</dt><dd>{L(e)}</dd></>)}</dl></section>
+    <section class="section"><h2>{T.experience}</h2><dl>{cv.experience.map(e => <><dt>{Y(e)}</dt><dd>{L(e)}</dd></>)}</dl></section>
+    <section class="section"><h2>{T.stays}</h2><dl>{cv.stays.map(e => <><dt>{e.years}</dt><dd>{L(e)}</dd></>)}</dl></section>
+    <section class="section"><h2>{T.exhibitions}</h2><ul>{cv.exhibitions.map(e => <li>{L(e)}</li>)}</ul></section>
+    <section class="section"><h2>{T.grants}</h2><ul>{cv.grants.map(e => <li>{L(e)}</li>)}</ul></section>
+    <section class="section"><h2>{T.activities}</h2><ul>{cv.activities.map(e => <li>{L(e)}</li>)}</ul></section>
+  </div>
+</Base>

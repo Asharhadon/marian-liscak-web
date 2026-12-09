@@ -1,0 +1,213 @@
+# Glosár termínov pre preklady webu (SK → EN / HU / PL / DE)
+# Zásady:
+#  - Názvy obcí ponechávať v slovenčine (pri prvom výskyte v EN možno doplniť historický maďarský názov v zátvorke, napr. Čadca (Csaca)).
+#  - Mená osôb ponechávať v pôvodnej podobe; šľachtické rody v EN podľa ustálenej podoby (Esterházy, Löwenburg, Windischgrätz, Thököly).
+#  - Citácie z prameňov sa neprekladajú doslovne v texte; ponechá sa originál a za ním preklad v hranatých zátvorkách.
+#  - Mena: zlatý = EN florin (fl.), HU forint, PL złoty reński / floren, DE Gulden.
+
+terms:
+  - sk: Uhorsko
+    en: Kingdom of Hungary
+    hu: Magyar Királyság
+    pl: Królestwo Węgier
+    de: Königreich Ungarn
+  - sk: stolica (Trenčianska stolica)
+    en: county (Trencsén County)
+    hu: vármegye (Trencsén vármegye)
+    pl: komitat (komitat trenczyński)
+    de: Komitat (Komitat Trentschin)
+  - sk: slúžnovský obvod / okres
+    en: district (processus) of the county
+    hu: szolgabírói járás
+    pl: okręg (powiat) służnowski
+    de: Stuhlbezirk
+  - sk: slúžny
+    en: district magistrate (szolgabíró)
+    hu: szolgabíró
+    pl: służny (sędzia okręgowy)
+    de: Stuhlrichter
+  - sk: podžupan
+    en: deputy lord lieutenant (vice-ispán)
+    hu: alispán
+    pl: podżupan (wicežupan)
+    de: Vizegespan
+  - sk: župná sedria
+    en: county court (sedes judiciaria)
+    hu: törvényszék (sedria)
+    pl: sąd komitatu (sedria)
+    de: Komitatsgericht (Sedria)
+  - sk: panstvo
+    en: estate (seigneury, dominium)
+    hu: uradalom
+    pl: dobra ziemskie (państwo)
+    de: Herrschaft
+  - sk: zemepán
+    en: landlord (seigneur)
+    hu: földesúr
+    pl: pan feudalny (dziedzic)
+    de: Grundherr
+  - sk: panská stolica (sedes dominalis)
+    en: seigneurial court (sedes dominalis)
+    hu: úriszék
+    pl: sąd dominialny
+    de: Herrenstuhl (Patrimonialgericht)
+  - sk: poddaný
+    en: serf (subject peasant)
+    hu: jobbágy
+    pl: poddany (chłop pańszczyźniany)
+    de: Untertan (Höriger)
+  - sk: urbár / tereziánsky urbár
+    en: urbarium / Theresian urbarial regulation (1767)
+    hu: urbárium / Mária Terézia-féle úrbérrendezés
+    pl: urbarz / urbarz terezjański
+    de: Urbar / theresianische Urbarialregulierung
+  - sk: urbárska usadlosť (sesia)
+    en: urbarial holding (sessio)
+    hu: jobbágytelek (szessziós telek)
+    pl: sesja urbarialna (gospodarstwo)
+    de: Urbarialsession (Bauernhufe)
+  - sk: robota (poddanská)
+    en: labour service (robot)
+    hu: robot (úrdolga)
+    pl: pańszczyzna
+    de: Robot (Frondienst)
+  - sk: želiar / podželiar
+    en: cottager / sub-cottager (inquilinus / subinquilinus)
+    hu: házas zsellér / házatlan zsellér
+    pl: zagrodnik / komornik
+    de: Häusler / Inwohner
+  - sk: richtár (dedičný, zákupný)
+    en: village mayor (judge); hereditary mayor
+    hu: bíró (örökös bíró, soltész)
+    pl: wójt (sołtys dziedziczny)
+    de: Richter (Erbrichter, Schultheiß)
+  - sk: prísažný
+    en: sworn juror (village councillor)
+    hu: esküdt
+    pl: przysiężny
+    de: Geschworener
+  - sk: richtárska palica
+    en: mayor's staff
+    hu: bírói pálca
+    pl: laska wójtowska
+    de: Richterstab
+  - sk: kopanica
+    en: kopanice (scattered hillside clearing settlement)
+    hu: irtásföld (kopanica)
+    pl: kopanica (osada przysiółkowa)
+    de: Rodungssiedlung (Kopanitsche)
+  - sk: osada
+    en: hamlet (settlement)
+    hu: telep (szórványtelepülés)
+    pl: przysiółek
+    de: Weiler
+  - sk: rola (urbárska rola)
+    en: urbarial land unit (rola)
+    hu: telekrész (rola)
+    pl: rola (łan)
+    de: Urbarialflur (Rola)
+  - sk: chotár
+    en: cadastre (village territory)
+    hu: határ
+    pl: granice wsi (obszar)
+    de: Gemarkung
+  - sk: majer
+    en: manorial farm (allodium)
+    hu: major (majorság)
+    pl: folwark
+    de: Meierhof (Allodialgut)
+  - sk: krčma / výčapné právo
+    en: tavern / right to sell alcohol (propinatio)
+    hu: kocsma / italmérési jog (regálé)
+    pl: karczma / prawo propinacji
+    de: Wirtshaus / Schankrecht
+  - sk: pálenica / pálenka
+    en: distillery / spirits (brandy)
+    hu: pálinkafőzde / pálinka
+    pl: gorzelnia / gorzałka
+    de: Brennerei / Branntwein
+  - sk: árenda / árendátor
+    en: lease / leaseholder (arendator)
+    hu: árenda / árendás
+    pl: arenda / arendarz
+    de: Pacht / Pächter
+  - sk: pltníctvo / pltník
+    en: timber rafting / raftsman
+    hu: tutajozás / tutajos
+    pl: flisactwo / flisak
+    de: Flößerei / Flößer
+  - sk: valasi / valašská kolonizácia / valašské právo
+    en: Vlachs / Wallachian colonisation / Wallachian law (ius Valachicum)
+    hu: vlachok (oláhok) / vlach kolonizáció / vlach jog
+    pl: Wołosi / kolonizacja wołoska / prawo wołoskie
+    de: Walachen / walachische Kolonisation / walachisches Recht
+  - sk: salaš / bača
+    en: sheep-farm hut (salaš) / head shepherd (bača)
+    hu: esztena / számadó juhász (bacsa)
+    pl: szałas / baca
+    de: Sennhütte (Salasch) / Oberhirt (Batscha)
+  - sk: valašský vojvoda
+    en: Wallachian voivode (head of Vlach villages)
+    hu: vlach vajda
+    pl: wojewoda wołoski
+    de: walachischer Woiwode
+  - sk: zbojník / zbojníctvo
+    en: brigand (outlaw) / brigandage
+    hu: betyár (zsivány) / betyárvilág
+    pl: zbójnik / zbójnictwo
+    de: Räuber / Räuberwesen
+  - sk: portáš
+    en: border guard (portáš, militia against brigands)
+    hu: portás (hegyi őr)
+    pl: portasz (straż górska)
+    de: Portasch (Grenzwächter)
+  - sk: kuruci / labanci
+    en: Kuruc rebels / Labanc (imperial loyalists)
+    hu: kurucok / labancok
+    pl: kurucowie / labanci
+    de: Kuruzen / Labanzen
+  - sk: verbovačka / vojenský odvod
+    en: military recruitment / conscription
+    hu: verbuválás / katonaállítás (sorozás)
+    pl: werbunek / pobór
+    de: Werbung / Rekrutierung (Konskription)
+  - sk: kanonická vizitácia
+    en: canonical visitation
+    hu: egyházlátogatás (canonica visitatio)
+    pl: wizytacja kanoniczna
+    de: kanonische Visitation
+  - sk: farnosť / fara / farár
+    en: parish / rectory / parish priest
+    hu: plébánia / paplak / plébános
+    pl: parafia / plebania / proboszcz
+    de: Pfarrei / Pfarrhaus / Pfarrer
+  - sk: Božia muka
+    en: wayside shrine
+    hu: útszéli kereszt (képoszlop)
+    pl: kapliczka przydrożna (Boża męka)
+    de: Bildstock (Marterl)
+  - sk: cech
+    en: guild
+    hu: céh
+    pl: cech
+    de: Zunft
+  - sk: mestečko
+    en: market town (oppidum)
+    hu: mezőváros
+    pl: miasteczko
+    de: Marktflecken
+  - sk: sporiteľňa
+    en: savings bank
+    hu: takarékpénztár
+    pl: kasa oszczędnościowa
+    de: Sparkasse
+  - sk: Kysuce
+    en: Kysuce (region along the Kysuca river)
+    hu: Kiszuca-vidék
+    pl: Kisuce
+    de: Kysuce (Kischützer Land)
+  - sk: Bystrická dolina
+    en: Bystrica Valley
+    hu: Besztercei-völgy
+    pl: Dolina Bystrzycy
+    de: Bystrica-Tal

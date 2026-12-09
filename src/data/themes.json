@@ -1,0 +1,42 @@
+{
+ "hosp": {
+  "sk": "Hospodárske dejiny",
+  "en": "Economic history",
+  "hint": "remeslá, liehovarníctvo, pivovarníctvo, pltníctvo, krčmy, lesy"
+ },
+ "cirk": {
+  "sk": "Cirkevné dejiny a sakrálne pamiatky",
+  "en": "Church history & sacred monuments",
+  "hint": "kostoly, kaplnky, sochy, kríže"
+ },
+ "soc": {
+  "sk": "Sociálne dejiny a každodennosť",
+  "en": "Social history & everyday life",
+  "hint": "epidémie, hladomory, siroty, vysťahovalectvo, židovské komunity"
+ },
+ "slachta": {
+  "sk": "Šľachta, panstvá a správa",
+  "en": "Nobility, estates & administration",
+  "hint": "panstvá, úradníci, richtári, urbáre, samospráva"
+ },
+ "doprava": {
+  "sk": "Doprava a technika",
+  "en": "Transport & technology",
+  "hint": "železnica, cesty, mosty, fotografia"
+ },
+ "vojny": {
+  "sk": "Vojny, vojsko a pamäť",
+  "en": "Wars, military & memory",
+  "hint": "kuruci, verbovačky, 1848/49, prvá svetová vojna"
+ },
+ "pravo": {
+  "sk": "Právo, súdnictvo a zbojníctvo",
+  "en": "Law, justice & brigandage",
+  "hint": "súdne spory, zbojníci, Forum Vicecomitis"
+ },
+ "pramene": {
+  "sk": "Pramene, edície a múzejníctvo",
+  "en": "Sources, editions & museum work",
+  "hint": "archívne pramene, edície, Múzeum kysuckej dediny"
+ }
+}

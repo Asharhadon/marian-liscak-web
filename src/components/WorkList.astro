@@ -1,0 +1,30 @@
+---
+import { url, t, type Lang } from '../i18n/ui';
+import { label, titleOf, placeName, type Work } from '../lib/data';
+interface Props { lang: Lang; works: Work[]; compact?: boolean; filterable?: boolean; }
+const { lang, works, compact, filterable } = Astro.props;
+const T = t(lang);
+const years = [...new Set(works.map(w => w.year))].sort((a, b) => b - a);
+const status = (w: Work) => w.status === 'inpress' ? T.status_inpress : w.status === 'manuscript' ? T.status_manuscript : null;
+---
+<div class:list={['works', { compact }]}>
+  {years.map(y => (
+    <section class="year-group" data-year>
+      <div class="y">{y}</div>
+      <div>
+        {works.filter(w => w.year === y).map(w => (
+          <article class="work" data-work data-type={w.type} data-themes={w.themes.join(' ')} data-periods={w.periods.join(' ')} data-places={w.places.join(' ')} data-title={(w.title + ' ' + (w.titleEn || '')).toLowerCase()}>
+            <a class="t" href={url(lang, { key: 'work', id: w.id })} lang={lang !== 'sk' && !w.titleEn && !w.translations[lang]?.title ? 'sk' : undefined}>{titleOf(w, lang)}</a>
+            <div class="meta">
+              <span class="kind">{label(lang, 'types', w.type)}</span>
+              {status(w) && <span class="badge">{status(w)}</span>}
+              {w.authors.length > 1 && <span>{w.authors.map(a => a.split(',')[0]).join(', ')}</span>}
+              {w.container && <span lang="sk">{w.container}</span>}
+              {!compact && w.places.length > 0 && <span>{w.places.slice(0, 4).map(placeName).join(', ')}</span>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+</div>

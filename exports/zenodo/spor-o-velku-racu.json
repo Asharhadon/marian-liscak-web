@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Spor o vrch Veľká Rača (1748)",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Počas horúceho dňa 19. júla roku 1748 sa v obci Stará Bystrica odohral súd, ktorému predsedal úradník Trenčianskej stolice Mikuláš Záhorak a asistoval prísediaci Pavol Akay. Svoje zastúpenie tu mali aj predstavitelia Tepličianskeho a Strečnianskeho panstva. Predmetom pojednávania bolo vypočúvanie svedkov vo veci užívania niektorých častí vrchu Veľká Rača, o ktoré viedli spor spomenuté panstvá a ich obce Oščadnica a Klubina. Otázky pre svedkov boli nasledovné: 1. Vie svedok, že vrch Rača takzvaná vždy do držby pánov grófov Löwenburovcov prináležala, tak že nájom od tohto vrchu poddaní panskí…</p><p><em>EN:</em> The Dispute over Veľká Rača Hill (1748). English translation: https://marian-liscak-web.vercel.app/en/works/spor-o-velku-racu/</p>",
+    "publication_date": "2023-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/spor-o-velku-racu/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Spor o vrch Veľká Rača napokon vyhrala Oščadnica. In Kysuce : Nezávislý týždenník Kysučanov. roč. 33, č. 25, s. 14."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "spor-o-velku-racu.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

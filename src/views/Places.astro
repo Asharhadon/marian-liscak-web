@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Map from '../components/Map.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import { PLACES, byPlace } from '../lib/data';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const list = Object.entries(PLACES).map(([k, v]) => ({ k, ...v, n: byPlace(k).length })).filter(p => p.n).sort((a, b) => a.sk.localeCompare(b.sk, 'sk'));
+const groups: [string, string][] = [['obec', T.region], ['region', T.regions], ['okolie', T.surroundings]];
+---
+<Base lang={lang} route={{ key: 'places' }} title={T.places}>
+  <div class="wrap">
+    <header class="page-head"><h1>{T.places}</h1></header>
+    <Map lang={lang} height="34rem" />
+    <section class="section cols">
+      {groups.map(([g, name]) => (
+        <div><h2>{name}</h2>
+          <ul class="topics" style="columns:1">{list.filter(p => p.group === g).map(p => <li><a href={url(lang, { key: 'place', id: p.k })} lang="sk">{p.sk}</a> <span class="muted sans">({p.n})</span></li>)}</ul>
+        </div>))}
+    </section>
+  </div>
+</Base>

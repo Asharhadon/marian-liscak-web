@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Nová Bystrica na riadkoch Kysuckých hlasov",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Kysucké hlasy boli noviny vydávané v Čadci od roku 1927 až do roku 1933. Za ich produkciou stál právnik doktor Jozef Hranec. Známe boli predovšetkým vďaka ich protialkoholickému ťaženiu, ktoré aj v tých dobách pokladali za najväčší problém Kysúc. Okrem správ z mesta sa v nich objavujú aj informácie z rozličných častí Kysúc. Tie majú však väčšinou charakter popisu kriminálnych prípadov, ktoré sa v nich stali. Hneď v prvom čísle z roka 1927 sa objavuje aj Nová Bystrica – Vychylovka, kde sa údajne jedného dňa zo záletov pred svitaním vracal J. Lukáč. Po ceste zbadal na dvore obchodníka Jozefa…</p><p><em>EN:</em> Nová Bystrica in the Pages of Kysucké hlasy. English translation: https://marian-liscak-web.vercel.app/en/works/nb-kysucke-hlasy/</p>",
+    "publication_date": "2024-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/nb-kysucke-hlasy/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Nová Bystrica na riadkoch Kysuckých hlasov. In Novobystrický hlásnik. roč. 32, č. 2, s. 16-18."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "nb-kysucke-hlasy.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

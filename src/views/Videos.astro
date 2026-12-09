@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import { PUBLIC, titleOf } from '../lib/data';
+import { SITE } from '../site.config';
+import fs from 'node:fs';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+// src/data/videos.json vytvára pri builde skript scripts/fetch-youtube.mjs (najnovšie videá z kanála)
+let feed: { id: string; title: string; published: string }[] = [];
+try { feed = JSON.parse(fs.readFileSync('src/data/videos.json', 'utf8')); } catch { }
+const linked = PUBLIC.filter(w => w.type === 'video');
+---
+<Base lang={lang} route={{ key: 'videos' }} title={T.nav_videos}>
+  <div class="wrap">
+    <header class="page-head"><h1>{T.nav_videos}</h1><p>{T.videos_intro}</p><p class="sans"><a href={SITE.youtubeUrl}>{T.channel}: Zabudnuté dejiny Kysúc</a></p></header>
+    {feed.length > 0 && <div class="videos">
+      {feed.map(v => <div class="video" data-yt={v.id}>
+        <button type="button" aria-label={`${T.play}: ${v.title}`} style={`background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`}></button>
+        <p lang="sk">{v.title}</p><span class="vd">{new Date(v.published).toLocaleDateString(lang)}</span></div>)}
+    </div>}
+    {linked.length > 0 && <section class="section"><h2>{T.related}</h2>
+      <ul>{linked.map(w => <li><a href={url(lang, { key: 'work', id: w.id })}>{titleOf(w, lang)}</a> <span class="muted">({w.year})</span></li>)}</ul></section>}
+  </div>
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-yt]').forEach(el => el.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1`; f.allow = 'autoplay; encrypted-media'; f.allowFullscreen = true; f.title = el.querySelector('p')?.textContent || '';
+      el.querySelector('button')!.replaceWith(f);
+    }));
+  </script>
+</Base>

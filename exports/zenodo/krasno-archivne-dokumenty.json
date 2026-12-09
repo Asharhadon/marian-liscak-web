@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Krásno nad Kysucou vo svetle vybraných archívnych dokumentov",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>26\\. januára 1626 prišli na žiadosť palatína Mikuláša Esterházyho do Krásna nad Kysucou stoliční úradníci Ján Kereky a Peter Hrabovský. Problémom boli pozemky na hranici Strečnianského a Budatínskeho panstva, na ktorých hospodáril Martin Hlužný. Úradníci navštívili Budatínsky hrad, kde žiadali vdovu po Mojžišovi Suňogovi Barboru, aby nedovolila uvedenému Martinovi Hlužnému bačovať a stavať v miestach označovaných „nižšie Hlbokého“ oproti Malej Rakovej (Rakovky), teda na hranici Krásna a Dunajova. Toto územie už malo patriť do chotára Krásna a preto spomenutí úradníci Barboru žiadali, nech…</p><p><em>EN:</em> Krásno nad Kysucou in the Light of Selected Archival Documents. English translation: https://marian-liscak-web.vercel.app/en/works/krasno-archivne-dokumenty/</p>",
+    "publication_date": "2024-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/krasno-archivne-dokumenty/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://www.mojekysuce.sk/clanky-a-komentare/krasno-nad-kysucou-vo-svetle-vybranych-archivnych-dokumentov",
+        "relation": "isVersionOf",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Krásno nad Kysucou vo svetle vybraných archívnych dokumentov. [online]. Dostupné na internete: <https://www.mojekysuce.sk/clanky-a-komentare/krasno-nad-kysucou-vo-svetle-vybranych-archivnych-dokumentov>."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "krasno-archivne-dokumenty.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "studia": {
+  "sk": "Štúdia",
+  "en": "Study"
+ },
+ "clanok": {
+  "sk": "Článok",
+  "en": "Article"
+ },
+ "kapitola": {
+  "sk": "Kapitola v monografii",
+  "en": "Book chapter"
+ },
+ "kniha": {
+  "sk": "Kniha",
+  "en": "Book"
+ },
+ "edicia": {
+  "sk": "Edícia prameňa",
+  "en": "Source edition"
+ },
+ "video": {
+  "sk": "Video",
+  "en": "Video"
+ },
+ "ina": {
+  "sk": "Iné",
+  "en": "Other"
+ }
+}

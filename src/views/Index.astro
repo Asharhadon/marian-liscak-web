@@ -1,0 +1,18 @@
+---
+// Prehľad tém alebo období
+import Base from '../layouts/Base.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import { PUBLIC, THEMES, PERIODS, label } from '../lib/data';
+const { lang, kind } = Astro.props as { lang: Lang; kind: 'themes' | 'periods' };
+const T = t(lang);
+const keys = Object.keys(kind === 'themes' ? THEMES : PERIODS);
+const one = kind === 'themes' ? 'theme' : 'period';
+---
+<Base lang={lang} route={{ key: kind }} title={T[kind]}>
+  <div class="wrap">
+    <header class="page-head"><h1>{T[kind]}</h1></header>
+    <ul class="topics">
+      {keys.map(k => <li><a href={url(lang, { key: one, id: k })}>{label(lang, kind, k)}</a> <span class="muted sans">({PUBLIC.filter(w => (w as any)[kind].includes(k)).length})</span>{kind === 'themes' && <span class="hint" lang="sk">{THEMES[k].hint}</span>}</li>)}
+    </ul>
+  </div>
+</Base>

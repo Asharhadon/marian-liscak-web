@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Ján a Jozef Kuricovci – zabudnutí sochári",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Patria k najstarším známym kysuckým ľudovým sochárom, pričom rozsah ich zachovaného diela je impozantný. Sochy tesali predovšetkým z pieskovca, kde preferovali hlavne kamene z lomu v starobystrickej doline Senkov. Aj vďaka faktu, že sme ich mená len prednedávnom doslova vylovili z prachu histórie, vieme toho o nich stále pomerne málo. Viac informácií bezpochyby v budúcnosti prinesie podrobnejší výskum. Ján Kuric pochádzal z obce Stará Bystrica, avšak istú časť života prežil na Klubine. Čo sa týka jeho narodenia je problematickým fakt, že počas svojho života mal v Starej Bystrici menovca a je…</p><p><em>EN:</em> Ján and Jozef Kuric – Forgotten Sculptors. English translation: https://marian-liscak-web.vercel.app/en/works/kuricovci/</p>",
+    "publication_date": "2012-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/kuricovci/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Ján a Jozef Kuricovci – zabudnutí umelci. In: Novobystrický hlásnik, 2012, roč. XX, č. 6, s. 22 – 23. ISSN 1339-1321."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "kuricovci.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

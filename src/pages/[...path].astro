@@ -1,0 +1,49 @@
+---
+// Jediný smerovač: generuje všetky stránky pre všetky zapnuté jazyky (SK, EN, prípadne tretí jazyk)
+import { LANGS, SEG, type Lang } from '../i18n/ui';
+import { PUBLIC, THEMES, PERIODS, TYPES, usedPlaces } from '../lib/data';
+import Home from '../views/Home.astro';
+import WorksList from '../views/WorksList.astro';
+import Work from '../views/Work.astro';
+import Places from '../views/Places.astro';
+import Taxonomy from '../views/Taxonomy.astro';
+import Index from '../views/Index.astro';
+import Books from '../views/Books.astro';
+import Videos from '../views/Videos.astro';
+import About from '../views/About.astro';
+import Bibliography from '../views/Bibliography.astro';
+import Search from '../views/Search.astro';
+
+export function getStaticPaths() {
+  const out: any[] = [];
+  const add = (lang: Lang, path: string, view: string, extra: any = {}) => out.push({ params: { path: `${lang}${path ? '/' + path : ''}` }, props: { lang, view, ...extra } });
+  for (const lang of LANGS) {
+    const s = SEG[lang];
+    add(lang, '', 'home');
+    add(lang, s.works, 'works');
+    for (const w of PUBLIC) add(lang, `${s.works}/${w.id}`, 'work', { work: w });
+    add(lang, s.places, 'places');
+    for (const p of usedPlaces()) add(lang, `${s.places}/${p}`, 'tax', { kind: 'place', id: p });
+    add(lang, s.themes, 'index', { kind: 'themes' });
+    for (const k of Object.keys(THEMES)) add(lang, `${s.themes}/${k}`, 'tax', { kind: 'theme', id: k });
+    add(lang, s.periods, 'index', { kind: 'periods' });
+    for (const k of Object.keys(PERIODS)) add(lang, `${s.periods}/${k}`, 'tax', { kind: 'period', id: k });
+    for (const k of Object.keys(TYPES)) if (PUBLIC.some(w => w.type === k)) add(lang, `${s.types}/${k}`, 'tax', { kind: 'type', id: k });
+    add(lang, s.books, 'books'); add(lang, s.videos, 'videos'); add(lang, s.about, 'about');
+    add(lang, s.bibliography, 'bibliography'); add(lang, s.search, 'search');
+  }
+  return out;
+}
+const { lang, view, work, kind, id } = Astro.props as any;
+---
+{view === 'home' && <Home lang={lang} />}
+{view === 'works' && <WorksList lang={lang} />}
+{view === 'work' && <Work lang={lang} work={work} />}
+{view === 'places' && <Places lang={lang} />}
+{view === 'tax' && <Taxonomy lang={lang} kind={kind} id={id} />}
+{view === 'index' && <Index lang={lang} kind={kind} />}
+{view === 'books' && <Books lang={lang} />}
+{view === 'videos' && <Videos lang={lang} />}
+{view === 'about' && <About lang={lang} />}
+{view === 'bibliography' && <Bibliography lang={lang} />}
+{view === 'search' && <Search lang={lang} />}

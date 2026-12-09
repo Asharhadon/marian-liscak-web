@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { url, t, type Lang } from '../i18n/ui';
+import { PUBLIC, THEMES, PERIODS, TYPES, label, usedPlaces, placeName } from '../lib/data';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+const places = usedPlaces().sort((a, b) => placeName(a).localeCompare(placeName(b), 'sk'));
+---
+<Base lang={lang} route={{ key: 'works' }} title={T.all_works}>
+  <div class="wrap">
+    <header class="page-head"><h1>{T.nav_works}</h1></header>
+    <form class="filters" id="filters" role="search" onsubmit="return false">
+      <label>{T.filter_theme}<select name="theme"><option value="">{T.filter_any}</option>{Object.keys(THEMES).map(k => <option value={k}>{label(lang, 'themes', k)}</option>)}</select></label>
+      <label>{T.filter_period}<select name="period"><option value="">{T.filter_any}</option>{Object.keys(PERIODS).map(k => <option value={k}>{label(lang, 'periods', k)}</option>)}</select></label>
+      <label>{T.filter_place}<select name="place"><option value="">{T.filter_any}</option>{places.map(k => <option value={k}>{placeName(k)}</option>)}</select></label>
+      <label>{T.filter_type}<select name="type"><option value="">{T.filter_any}</option>{Object.keys(TYPES).filter(k => PUBLIC.some(w => w.type === k)).map(k => <option value={k}>{label(lang, 'types', k)}</option>)}</select></label>
+      <span></span>
+      <label class="text">{T.filter_text}<input type="search" name="q" autocomplete="off" /></label>
+      <button type="reset">{T.reset}</button>
+    </form>
+    <p class="filter-status" id="fstatus" aria-live="polite" data-tpl={T.shown(-1, -2)}>{T.shown(PUBLIC.length, PUBLIC.length)}</p>
+    <p id="empty" class="note" hidden>{T.no_results}</p>
+    <WorkList lang={lang} works={PUBLIC} filterable />
+  </div>
+  <script>
+    const f = document.getElementById('filters') as HTMLFormElement;
+    const st = document.getElementById('fstatus')!; const empty = document.getElementById('empty')!;
+    const rows = [...document.querySelectorAll<HTMLElement>('[data-work]')];
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-year]')];
+    const keys = ['theme', 'period', 'place', 'type', 'q'];
+    const params = new URLSearchParams(location.search);
+    keys.forEach(k => { const el = f.elements.namedItem(k) as HTMLInputElement; if (el && params.get(k)) el.value = params.get(k)!; });
+    function apply() {
+      const v: Record<string, string> = {}; keys.forEach(k => v[k] = ((f.elements.namedItem(k) as HTMLInputElement).value || '').trim());
+      let shown = 0;
+      for (const r of rows) {
+        const ok = (!v.theme || r.dataset.themes!.split(' ').includes(v.theme))
+          && (!v.period || r.dataset.periods!.split(' ').includes(v.period))
+          && (!v.place || r.dataset.places!.split(' ').includes(v.place))
+          && (!v.type || r.dataset.type === v.type)
+          && (!v.q || r.dataset.title!.includes(v.q.toLowerCase()));
+        r.hidden = !ok; if (ok) shown++;
+      }
+      groups.forEach(g => g.hidden = !g.querySelector('[data-work]:not([hidden])'));
+      st.textContent = st.dataset.tpl!.replace('-1', String(shown)).replace('-2', String(rows.length));
+      empty.hidden = shown > 0;
+      const q = new URLSearchParams(); keys.forEach(k => v[k] && q.set(k, v[k]));
+      history.replaceState(null, '', q.toString() ? '?' + q : location.pathname);
+    }
+    f.addEventListener('input', apply); f.addEventListener('change', apply);
+    f.addEventListener('reset', () => setTimeout(apply, 0));
+    apply();
+  </script>
+</Base>

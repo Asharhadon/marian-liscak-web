@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkList from '../components/WorkList.astro';
+import { url, t, LANGS, type Lang } from '../i18n/ui';
+import { PUBLIC, label, titleOf, abstractOf, placeName, type Work } from '../lib/data';
+import { SITE } from '../site.config';
+const { lang, work: w } = Astro.props as { lang: Lang; work: Work };
+const T = t(lang);
+const title = titleOf(w, lang);
+const ab = abstractOf(w, lang);
+const tr = lang !== 'sk' ? w.translations[lang] : null;
+const Body = lang === 'sk' ? w.Content : tr?.Content;
+const statusTxt = w.status === 'inpress' ? T.status_inpress : w.status === 'manuscript' ? T.status_manuscript : null;
+const score = (o: Work) => o.places.filter(p => w.places.includes(p) && p !== 'kysuce').length * 3 + o.themes.filter(t => w.themes.includes(t)).length * 2 + o.periods.filter(p => w.periods.includes(p)).length;
+const related = PUBLIC.filter(o => o.id !== w.id && o.type !== 'ina').map(o => ({ o, s: score(o) })).filter(x => x.s >= 4).sort((a, b) => b.s - a.s || b.o.year - a.o.year).slice(0, 6).map(x => x.o);
+const jsonld = {
+  '@context': 'https://schema.org', '@type': w.type === 'kniha' ? 'Book' : w.type === 'video' ? 'VideoObject' : w.type === 'clanok' ? 'Article' : 'ScholarlyArticle',
+  name: w.title, headline: w.title, inLanguage: 'sk', datePublished: String(w.year),
+  author: w.authors.map(a => ({ '@type': 'Person', name: a.split(',').reverse().join(' ').trim() })),
+  ...(w.abstract && { abstract: w.abstract }), ...(w.keywords && { keywords: w.keywords.join(', ') }),
+  ...(w.isbn && { isbn: w.isbn }), ...(w.container && { isPartOf: { '@type': 'CreativeWork', name: w.container } }),
+  about: w.places.map(placeName), url: new URL(url('sk', { key: 'work', id: w.id }), SITE.url).href,
+};
+---
+<Base lang={lang} route={{ key: 'work', id: w.id }} title={title} description={ab.text?.slice(0, 200)}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={w.title} />
+    {w.authors.map(a => <meta name="citation_author" content={a} />)}
+    <meta name="citation_publication_date" content={String(w.year)} />
+    {w.container && <meta name={w.type === 'kapitola' ? 'citation_inbook_title' : 'citation_journal_title'} content={w.container} />}
+    {w.volume && <meta name="citation_volume" content={w.volume} />}
+    {w.pages && <meta name="citation_firstpage" content={w.pages.split('–')[0]} />}
+    {w.pages && <meta name="citation_lastpage" content={w.pages.split('–')[1]} />}
+    {w.isbn && <meta name="citation_isbn" content={w.isbn} />}
+    {w.issn && <meta name="citation_issn" content={w.issn} />}
+    <meta name="citation_language" content="sk" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+  </Fragment>
+  <div class="wrap">
+    <nav class="breadcrumbs"><a href={url(lang, { key: 'works' })}>{T.all_works}</a> / <a href={url(lang, { key: 'type', id: w.type })}>{label(lang, 'types', w.type)}</a></nav>
+    <header class="work-head">
+      <p class="kind">{label(lang, 'types', w.type)}{w.subtype ? `, ${w.subtype}` : ''} · {w.year}{w.yearUncertain ? ` (${T.year_uncertain})` : ''} {statusTxt && <span class="badge">{statusTxt}</span>}</p>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      {lang !== 'sk' && title !== w.title && <p class="orig" lang="sk">{w.title}</p>}
+      <p class="sans muted">{w.authors.map(a => a.split(',').reverse().join(' ').trim()).join(', ')}{w.role ? ` (${w.role})` : ''}</p>
+    </header>
+    <div class="work-layout">
+      <div>
+        {ab.text && <section><h2>{T.abstract}</h2><p class="abstract" lang={ab.lang}>{ab.text}</p>{ab.kw && <p class="kw"><strong>{T.keywords}:</strong> <span lang={ab.lang}>{ab.kw.join(', ')}</span></p>}</section>}
+        {w.note && <p class="note" lang="sk">{w.note}</p>}
+
+        {Body && <section class="prose" lang={lang === 'sk' ? 'sk' : lang}><h2>{T.full_text}</h2><Body /></section>}
+        {!Body && w.fullText && lang !== 'sk' && <p class="note">{T.translation_missing} <a href={url('sk', { key: 'work', id: w.id })} hreflang="sk">{T.read_sk}</a></p>}
+        {!w.fullText && ['studia', 'kapitola', 'kniha'].includes(w.type) && w.status === 'published' && <p class="note">{T.rights_note}</p>}
+        {w.youtube && <div class="video" style="max-width:40rem"><iframe src={`https://www.youtube-nocookie.com/embed/${w.youtube}`} title={title} loading="lazy" allowfullscreen></iframe></div>}
+
+        {w.citation && <section><h2>{T.cite}</h2>
+          <div class="cite-box"><p id="cit" lang="sk">{w.citation}</p>
+            <div class="btns"><button class="btn" type="button" data-copy data-done={T.copied}>{T.copy}</button><a class="btn" href={`/bib/${w.id}.bib`} download>{T.bibtex}</a>{w.url && <a class="btn" href={w.url} rel="noopener">{T.online}</a>}</div>
+          </div></section>}
+        {w.editions.length > 0 && <section><h3>{T.editions}</h3><ul class="editions" lang="sk">{w.editions.map(e => <li>{e.url ? <>{e.citation.replace(/<\s*https?:[^>]+>\.?/, '')} <a href={e.url} rel="noopener">{T.online}</a></> : e.citation}</li>)}</ul></section>}
+      </div>
+      <aside class="aside">
+        <dl>
+          {w.themes.length > 0 && <><dt>{T.themes}</dt><dd>{w.themes.map(k => <a href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}</a>)}</dd></>}
+          {w.periods.length > 0 && <><dt>{T.periods}</dt><dd>{w.periods.map(k => <a href={url(lang, { key: 'period', id: k })}>{label(lang, 'periods', k)}</a>)}</dd></>}
+          {w.places.length > 0 && <><dt>{T.places}</dt><dd lang="sk">{w.places.map(k => <a href={url(lang, { key: 'place', id: k })}>{placeName(k)}</a>)}</dd></>}
+          {w.publisher && <><dt>{T.publisher}</dt><dd lang="sk">{w.publisher}{w.address ? `, ${w.address}` : ''}</dd></>}
+          {(w.pages || w.pagesTotal) && <><dt>{T.pages}</dt><dd>{w.pages ? `s. ${w.pages}` : `${w.pagesTotal} s.`}</dd></>}
+          {w.isbn && <><dt>ISBN</dt><dd>{w.isbn}</dd></>}
+          {w.issn && <><dt>ISSN</dt><dd>{w.issn}</dd></>}
+          {w.doi && <><dt>DOI</dt><dd><a href={`https://doi.org/${w.doi}`}>{w.doi}</a></dd></>}
+        </dl>
+        {related.length > 0 && <><h3 style="margin-top:2rem;font-size:1.1rem">{T.related}</h3><ul style="padding-left:1rem">{related.map(o => <li><a href={url(lang, { key: 'work', id: o.id })}>{titleOf(o, lang)}</a> <span class="muted">({o.year})</span></li>)}</ul></>}
+      </aside>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+      const txt = document.getElementById('cit')?.textContent || '';
+      try { await navigator.clipboard.writeText(txt); const o = b.textContent; b.textContent = b.dataset.done!; setTimeout(() => b.textContent = o, 1800); } catch { }
+    }));
+  </script>
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n/ui';
+import bib from '../data/bibliography.json';
+const { lang } = Astro.props as { lang: Lang };
+const T = t(lang);
+---
+<Base lang={lang} route={{ key: 'bibliography' }} title={T.bibliography}>
+  <div class="wrap biblio">
+    <header class="page-head"><h1>{T.bibliography}</h1><p>{T.bibliography_intro}</p><p class="sans"><a class="btn" href="/bibliografia.bib" download>{T.download_bib}</a></p></header>
+    <div lang="sk" class="measure" style="max-width:52rem">
+      {bib.map(g => <section><h3>{g.heading}</h3><ol>{g.items.map(i => <li>{i}</li>)}</ol></section>)}
+    </div>
+  </div>
+</Base>

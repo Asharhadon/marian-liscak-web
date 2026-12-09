@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Keď sa Zborovania s Klubinčanmi o Kamenné preli",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Zborov nad Bystricou aj Klubina sú susedné kysucké obce, ktoré sa sformovali v prvej polovici 17. storočia na území Strečnianskeho panstva. Ich susedské vzťahy narušilo koncom 17. storočia vyčlenenie Tepličianskeho panstva z územia Strečnianskeho. Hranicou medzi týmito panstvami bola okrem iného aj hranica týchto obcí, keďže Zborov nad Bystricou zostal súčasťou Strečnianskeho panstva, zatiaľ čo Klubina sa stala súčasťou nového Tepličianskeho pastva. O necelých sto rokov neskôr si začali navzájom robiť prieky v oblastiach takzvaných „zadných hôr,“ ktoré sa práve v tom období začali z viacerých…</p><p><em>EN:</em> When the People of Zborov and Klubina Quarrelled over Kamenná. English translation: https://marian-liscak-web.vercel.app/en/works/zborov-klubina-kamenna/</p>",
+    "publication_date": "2023-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/zborov-klubina-kamenna/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Keď sa Zborovania s Klubinčanmi o Kamennú preli. In Kysucký múzejník. Čadca : Kysucké múzeum, roč. 4, č. 2."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "zborov-klubina-kamenna.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

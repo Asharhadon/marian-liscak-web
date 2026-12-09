@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "thesis",
+    "title": "Vybrané aspekty zo sociálneho a hospodárskeho života na panstvách severnej časti Trenčianskej stolice od konca 18. do polovice 19. storočia",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Dizertačná práca skúma vybrané aspekty sociálneho a hospodárskeho života na panstvách Starý hrad, Budatín, Strečno, Teplička a Gbeľany v poslednej etape feudalizmu. Prostredníctvom analýzy archívnych fondov zachytáva významnejšie sociálne a hospodárske črty severnej časti Trenčianskej stolice od konca 18. do polovice 19. storočia a prináša množstvo doteraz nepublikovaných poznatkov.</p>",
+    "publication_date": "2015-01-01",
+    "language": "slk",
+    "keywords": [
+      "hospodársky a sociálny život",
+      "Trenčianska stolica",
+      "koniec feudalizmu",
+      "každodennosť",
+      "poddanstvo",
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/dizertacia/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Vybrané aspekty zo sociálneho a hospodárskeho života na panstvách severnej časti Trenčianskej stolice od konca 18. do polovice 19. storočia: Dizertačná práca. Banská Bystrica : Univerzita Mateja Bela, Filozofická fakulta, 2014. 222 s.",
+    "thesis_university": "Univerzita Mateja Bela v Banskej Bystrici, Filozofická fakulta",
+    "thesis_supervisors": [
+      {
+        "name": "Škvarna, Dušan"
+      }
+    ]
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "PDF dizertácie (2015_DP_Liščák_Marián.pdf)",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

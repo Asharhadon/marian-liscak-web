@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Juraj Jánošík verzus žilinskí mešťania",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Dnes sa trošku podrobnejšie pozrieme na príbeh, ktorý si myslíme, že všetci poznáme. Opäť sa vraciame k Jurajovi Jánošíkovi, zbojníkovi, ktorého rôznymi spôsobmi vyrozprávalo množstvo historikov, ale aj autorov z mnohých ďalších odborov. Veľakrát sa pritom pracuje skôr s romantizovanou predstavou než so skutočným príbehom. Z toho sa nám totiž, ak sa na to pozrieme reálne, zachovali v podstate len fragmenty. A práve z nich sa všetci pokúšame vyskladať život nášho najslávnejšieho zbojníka. Je preto samozrejmé, že nám v jeho životnom príbehu bude mnohé unikať a veľa zostane nepoznané. Mnohým…</p><p><em>EN:</em> Juraj Jánošík versus the Burghers of Žilina. English translation: https://marian-liscak-web.vercel.app/en/works/janosik-zilinski-mestania/</p>",
+    "publication_date": "2026-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/janosik-zilinski-mestania/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://www.mojekysuce.sk/clanky-a-komentare/juraj-janosik-verzus-zilinski-mestania",
+        "relation": "isVersionOf",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Juraj Jánošík verzus žilinskí mešťania. Prečo bol najznámejší zbojník hľadaný a neskôr popravený? [online]. In Mojekysuce.sk, 2026. Dostupné na internete: <https://www.mojekysuce.sk/clanky-a-komentare/juraj-janosik-verzus-zilinski-mestania>."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "janosik-zilinski-mestania.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

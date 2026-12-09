@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Ako žili Krasňania pred zavedením urbárskej regulácie Márie Terézie",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Významným zásahom do života poddaných bolo v 18. storočí zavedenie celokrajinského urbára. Základným cieľom urbára bolo zaviesť jednotné pravidlá do vzťahu medzi poddaným a zemepánom s cieľom zvýšenia daneschopnosti poddaných, ich ochrany pred vykorisťovaním zo strany zemepánov a zachovania, či zvýšenia produktivity ich práce. Celý proces zavedenia urbára bol pritom na svoju dobu administratívne veľmi zložitý. Začal sa vydaním urbárskeho patentu v roku 1767 a končil v závislosti na lokalite medzi rokmi 1770 – 1772 zavedením celokrajinského urbára. Hlavnou snahou Tereziánskej regulácie bolo…</p><p><em>EN:</em> How the People of Krásno Lived before Maria Theresa's Urbarial Regulation. English translation: https://marian-liscak-web.vercel.app/en/works/krasno-pred-urbarom/</p>",
+    "publication_date": "2024-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/krasno-pred-urbarom/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      },
+      {
+        "identifier": "https://www.mojekysuce.sk/clanky-a-komentare/ako-zili-krasnania-pred-zavedenim-urbarskej-regulacie-marie-terezie",
+        "relation": "isVersionOf",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Ako žili Krasňania pred zavedením urbárskej regulácie Márie Terézie. [online]. Dostupné na internete: < https://www.mojekysuce.sk/clanky-a-komentare/ako-zili-krasnania-pred-zavedenim-urbarskej-regulacie-marie-terezie>."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "krasno-pred-urbarom.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}

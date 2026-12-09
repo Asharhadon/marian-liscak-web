@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "upload_type": "publication",
+    "publication_type": "article",
+    "title": "Krátky ale pravdivý príbeh o Vychylovských zbojníkoch",
+    "creators": [
+      {
+        "name": "Liščák, Marián",
+        "affiliation": "Kysucké múzeum v Čadci",
+        "orcid": "DOPLNIŤ-ORCID"
+      }
+    ],
+    "description": "<p>Príbeh zbojníkov z Bystričiek ako počiatkom 18. storočia volali Vychylovku v Bystrickej doline na Kysuciach je spojený s dňom 17. mája 1719, kedy sa viacerí tamojší muži z nejakej príčiny rozhodli obohatiť sa prepadnutím gazdu Mateja Ušáka alias Branliaka v dedine Slanici na Orave. Zbojnícka družina pozostávala z vychylovčanov Jana Baníka, Ondreja Kašubu, Jána Talapku, Ondreja Pochybu a Mateja Pochybu. Na zboj sa k ním pridali aj Jakub Kyslý zo Starej Bystrice a Jano Martinček z Radôstky. Sprievodcom pri tejto výprave im bol Juraj Sobek, ktorý v čase súdneho procesu s ostatnými zbojníkmi už…</p><p><em>EN:</em> A Short but True Story of the Brigands of Vychylovka. English translation: https://marian-liscak-web.vercel.app/en/works/vychylovski-zbojnici/</p>",
+    "publication_date": "2023-01-01",
+    "language": "slk",
+    "keywords": [
+      "Kysuce",
+      "regionálne dejiny"
+    ],
+    "license": "cc-by-4.0",
+    "access_right": "open",
+    "related_identifiers": [
+      {
+        "identifier": "https://marian-liscak-web.vercel.app/sk/prace/vychylovski-zbojnici/",
+        "relation": "isIdenticalTo",
+        "resource_type": "publication-article"
+      }
+    ],
+    "notes": "Pôvodne publikované: LIŠČÁK, Marián: Krátky ale pravdivý príbeh o vychylovských zbojníkoch. In Kysucký múzejník. Čadca : Kysucké múzeum, roč. 4, č. 1, s. 22-23."
+  },
+  "_kontrola": {
+    "subor_na_nahratie": "vychylovski-zbojnici.pdf",
+    "prava": "overiť – článok vznikol ako zamestnanec Kysuckého múzea / vyšiel v periodiku; pri pochybnostiach nepublikovať",
+    "licencia_alternativa": "cc-by-nc-nd-4.0"
+  }
+}
