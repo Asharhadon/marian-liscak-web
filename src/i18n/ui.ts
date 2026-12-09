@@ -106,6 +106,11 @@ const en: Dict = {
 };
 
 const hu: Dict = { ...en,
+  hero_title: 'A Kiszuca-vidék elfeledett története',
+  hero_lead: 'Tanulmányok, könyvek és cikkek Északnyugat-Szlovákia falvairól, uradalmairól és lakóiról a 17–19. században, urbáriumok, községi számadások és bírósági iratok alapján.',
+  search_ph: 'Település, családnév, téma… pl. Riečnica', search_btn: 'Keresés', quick: ['Haramiák', 'Kolera', 'Kocsmák', 'Vlachok', 'Falubírók'],
+  browse_periods: 'Böngészés korszakok szerint', latest_works: 'Legújabb munkák', show_all: 'Összes megjelenítése', books_n: (n: number) => `${n} könyv`,
+  videos_title: 'Zabudnuté dejiny Kysúc a YouTube-on', videos_n: '134 videó a csatornán (szlovákul)', cite_how: 'Hogyan idézzük', all_n: (n: number) => `Összes munka (${n})`,
   siteTitle: 'Liščák Marián – a Kiszuca-vidék történésze',
   tagline: 'Kiszuca, Varin és Trencsén vármegye északi uradalmainak története a 17–19. században',
   intro: 'A Kiszucai Múzeum történésze és muzeológusa vagyok. Északnyugat-Szlovákia regionális történetével foglalkozom a 17–19. században, elsősorban a Kiszuca-vidékkel és Zsolna környékével. Mindig is a mindennapok története érdekelt – az, hogyan éltek az emberek a múltban. Őseink. A lehető legrészletesebben akartam feldolgozni az életüket, ezért alapos levéltári kutatással próbálom megtenni. Itt egy helyen találhatók tanulmányaim, könyveim, ismeretterjesztő cikkeim és videóim.',
@@ -134,6 +139,11 @@ const hu: Dict = { ...en,
   of_place: 'Munkák a településről', of_theme: 'Téma', of_period: 'Korszak', coming: 'Előkészületben', author_of: 'szerző', role_editor: 'szerkesztő', refine: 'Szűkítés szűrőkkel',
 };
 const pl: Dict = { ...en,
+  hero_title: 'Zapomniane dzieje Kisuc',
+  hero_lead: 'Studia, książki i artykuły o wsiach, dobrach i ludziach północno-zachodniej Słowacji w XVII–XIX wieku, oparte na urbarzach, rachunkach gminnych i aktach sądowych.',
+  search_ph: 'Wieś, nazwisko, temat… np. Riečnica', search_btn: 'Szukaj', quick: ['Zbójnicy', 'Cholera', 'Karczmy', 'Wołosi', 'Wójtowie'],
+  browse_periods: 'Przeglądaj według okresu', latest_works: 'Najnowsze prace', show_all: 'Pokaż wszystkie', books_n: (n: number) => `${n} książek`,
+  videos_title: 'Zabudnuté dejiny Kysúc na YouTube', videos_n: '134 filmy na kanale (po słowacku)', cite_how: 'Jak cytować', all_n: (n: number) => `Wszystkie prace (${n})`,
   siteTitle: 'Marián Liščák – historyk Kisuc',
   tagline: 'Dzieje regionalne Kisuc, Varína i dóbr północnej części komitatu trenczyńskiego w XVII–XIX wieku',
   intro: 'Jestem historykiem i kuratorem Muzeum Kisuckiego. Zajmuję się historią regionalną północno-zachodniej Słowacji w XVII–XIX wieku, przede wszystkim Kisucami i okolicami Żyliny. Zawsze interesowała mnie historia życia codziennego – to, jak ludzie żyli w przeszłości. Nasi przodkowie. Chciałem opisać ich życie jak najdokładniej, dlatego postanowiłem to zrobić poprzez szczegółowe badania archiwalne. W jednym miejscu znajdą tu Państwo moje studia, książki, artykuły popularnonaukowe i filmy.',
@@ -160,6 +170,11 @@ const pl: Dict = { ...en,
   coming: 'W przygotowaniu', author_of: 'autor', role_editor: 'redaktor', refine: 'Zawęź filtrami',
 };
 const de: Dict = { ...en,
+  hero_title: 'Die vergessene Geschichte der Kysuce',
+  hero_lead: 'Studien, Bücher und Artikel über die Dörfer, Herrschaften und Menschen der Nordwestslowakei im 17.–19. Jahrhundert, aus Urbarien, Gemeinderechnungen und Gerichtsakten.',
+  search_ph: 'Ort, Familienname, Thema… z. B. Riečnica', search_btn: 'Suchen', quick: ['Räuber', 'Cholera', 'Wirtshäuser', 'Walachen', 'Dorfrichter'],
+  browse_periods: 'Nach Epoche durchsuchen', latest_works: 'Neueste Werke', show_all: 'Alle anzeigen', books_n: (n: number) => `${n} Bücher`,
+  videos_title: 'Zabudnuté dejiny Kysúc auf YouTube', videos_n: '134 Videos auf dem Kanal (auf Slowakisch)', cite_how: 'So zitieren', all_n: (n: number) => `Alle Werke (${n})`,
   siteTitle: 'Marián Liščák – Historiker der Kysuce',
   tagline: 'Regionalgeschichte der Kysuce, Varíns und der Herrschaften im Norden des Komitats Trentschin, 17.–19. Jahrhundert',
   intro: 'Ich bin Historiker und Kurator des Kysuce-Museums. Mein Fachgebiet ist die Regionalgeschichte der Nordwestslowakei vom 17. bis zum 19. Jahrhundert, vor allem der Kysuce und der Umgebung von Žilina. Mich hat immer die Alltagsgeschichte interessiert – wie die Menschen in der Vergangenheit lebten. Unsere Vorfahren. Ich wollte ihr Leben so detailliert wie möglich erforschen und habe mich deshalb für gründliche Archivforschung entschieden. Hier finden Sie meine Studien, Bücher, populärwissenschaftlichen Artikel und Videos an einem Ort.',
@@ -206,4 +221,27 @@ export const TAX_EXTRA: Record<'hu' | 'pl' | 'de', { themes: Record<string, stri
     periods: { p17: '17. Jahrhundert', p18: '18. Jahrhundert', p1800: '1800–1848', p1848: '1848–1918', p1918: 'nach 1918' },
     types: { studia: 'Studie', clanok: 'Artikel', kapitola: 'Buchkapitel', kniha: 'Buch', brozura: 'Broschüre', edicia: 'Quellenedition', video: 'Video', ina: 'Sonstiges' },
   },
+};
+
+
+// Doplnky pre úvodnú stránku a lokality (podľa jazyka)
+export const PERIOD_SUB: Record<Lang, Record<string, string>> = {
+  sk: { p17: '1600 – 1699', p18: '1700 – 1799', p1800: 'do revolúcie', p1848: 'do vzniku ČSR', p1918: '20. storočie' },
+  en: { p17: '1600 – 1699', p18: '1700 – 1799', p1800: 'to the revolution', p1848: 'to 1918', p1918: '20th century' },
+  hu: { p17: '1600 – 1699', p18: '1700 – 1799', p1800: 'a forradalomig', p1848: '1918-ig', p1918: '20. század' },
+  pl: { p17: '1600 – 1699', p18: '1700 – 1799', p1800: 'do rewolucji', p1848: 'do 1918', p1918: 'XX wiek' },
+  de: { p17: '1600 – 1699', p18: '1700 – 1799', p1800: 'bis zur Revolution', p1848: 'bis 1918', p1918: '20. Jahrhundert' },
+};
+export const THEME_HINTS: Record<Exclude<Lang, 'sk'>, Record<string, string>> = {
+  en: { hosp: 'crafts, distilling, brewing, rafting, taverns, forests', cirk: 'churches, chapels, statues, crosses', soc: 'epidemics, famines, orphans, emigration, Jewish communities', slachta: 'estates, officials, village mayors, urbaria, self-government', doprava: 'railway, roads, bridges, photography', vojny: 'Kuruc rebels, recruitment, 1848/49, First World War', pravo: 'court cases, brigands, Forum Vicecomitis', pramene: 'archival sources, editions, Museum of the Kysuce Village' },
+  hu: { hosp: 'mesterségek, szeszfőzés, sörfőzés, tutajozás, kocsmák, erdők', cirk: 'templomok, kápolnák, szobrok, keresztek', soc: 'járványok, éhínségek, árvák, kivándorlás, zsidó közösségek', slachta: 'uradalmak, tisztviselők, falubírók, urbáriumok, önkormányzat', doprava: 'vasút, utak, hidak, fényképészet', vojny: 'kurucok, toborzás, 1848/49, első világháború', pravo: 'bírósági ügyek, haramiák, Forum Vicecomitis', pramene: 'levéltári források, kiadások, Kiszucai Falu Múzeuma' },
+  pl: { hosp: 'rzemiosło, gorzelnictwo, piwowarstwo, flisactwo, karczmy, lasy', cirk: 'kościoły, kaplice, rzeźby, krzyże', soc: 'epidemie, klęski głodu, sieroty, wychodźstwo, społeczności żydowskie', slachta: 'dobra, urzędnicy, wójtowie, urbarze, samorząd', doprava: 'kolej, drogi, mosty, fotografia', vojny: 'kuruci, werbunki, 1848/49, I wojna światowa', pravo: 'sprawy sądowe, zbójnicy, Forum Vicecomitis', pramene: 'źródła archiwalne, edycje, Muzeum Wsi Kisuckiej' },
+  de: { hosp: 'Handwerk, Branntweinbrennerei, Brauwesen, Flößerei, Wirtshäuser, Wälder', cirk: 'Kirchen, Kapellen, Statuen, Kreuze', soc: 'Epidemien, Hungersnöte, Waisen, Auswanderung, jüdische Gemeinden', slachta: 'Herrschaften, Beamte, Dorfrichter, Urbarien, Selbstverwaltung', doprava: 'Eisenbahn, Straßen, Brücken, Fotografie', vojny: 'Kuruzen, Werbungen, 1848/49, Erster Weltkrieg', pravo: 'Gerichtsfälle, Räuber, Forum Vicecomitis', pramene: 'Archivquellen, Editionen, Museum des Kysuce-Dorfes' },
+};
+export const PLACE_TXT: Record<Lang, Record<string, string>> = {
+  sk: {},
+  en: { '(panstvo)': '(estate)', '(celý región)': '(whole region)', '(zatopená)': '(flooded)' },
+  hu: { '(panstvo)': '(uradalom)', '(celý región)': '(az egész régió)', '(zatopená)': '(elárasztott)' },
+  pl: { '(panstvo)': '(dobra)', '(celý región)': '(cały region)', '(zatopená)': '(zatopiona)' },
+  de: { '(panstvo)': '(Herrschaft)', '(celý región)': '(ganze Region)', '(zatopená)': '(überflutet)' },
 };

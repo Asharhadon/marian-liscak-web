@@ -22,10 +22,10 @@ places:
 - svrcinovec
 - skalite
 - strecno
-citation: 'LIŠČÁK, Marián: Čadca a okolité obce v správe panstva Strečno od konca 18. do polovice 19. storočia. 1. vyd. Čadca : Kysucké múzeum v Čadci, 2018. 280 s. ISBN 978-80-88708-62-9.'
+citation: 'LIŠČÁK, Marián: Čadca a okolité obce v správe panstva Strečno od konca 18. do polovice 19. storočia. 1. vyd. Čadca : Kysucké múzeum, 2018. 280 s. ISBN 978-80-88708-62-9.'
 editions: []
 categoryCode: AAB
-publisher: Kysucké múzeum v Čadci
+publisher: Kysucké múzeum
 address: Čadca
 pagesTotal: 280
 isbn: 978-80-88708-62-9

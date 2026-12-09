@@ -19,10 +19,10 @@ places:
 - teplicka
 - budatin
 - zilina
-citation: 'LIŠČÁK, Marián: Päť panstiev – Vybrané aspekty hospodárskeho života na panstvách Žilinského slúžnovského obvodu Trenčianskej stolice od konca 18. do polovice 19. storočia. 1. vyd. Čadca : Kysucké múzeum v Čadci, 2016. 412 s. ISBN 978-80-89751-12-9.'
+citation: 'LIŠČÁK, Marián: Päť panstiev – Vybrané aspekty hospodárskeho života na panstvách Žilinského slúžnovského obvodu Trenčianskej stolice od konca 18. do polovice 19. storočia. 1. vyd. Čadca : Kysucké múzeum, 2016. 412 s. ISBN 978-80-89751-12-9.'
 editions: []
 categoryCode: AAB
-publisher: Kysucké múzeum v Čadci
+publisher: Kysucké múzeum
 address: Čadca
 pagesTotal: 412
 isbn: 978-80-89751-12-9

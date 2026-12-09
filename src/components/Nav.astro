@@ -1,6 +1,6 @@
 ---
 import { LANGS, LANG_SHORT, LANG_NAMES, url, t, type Lang, type Route } from '../i18n/ui';
-import { PUBLIC, PLACES, THEMES, PERIODS, TYPES, label, byPlace } from '../lib/data';
+import { PUBLIC, PLACES, THEMES, PERIODS, TYPES, label, byPlace, placeL } from '../lib/data';
 import { SITE } from '../site.config';
 interface Props { lang: Lang; route: Route; altRoutes?: Partial<Record<Lang, string>>; }
 const { lang, route, altRoutes } = Astro.props;
@@ -37,17 +37,17 @@ const cur = (k: string) => route.key === k || (k === 'works' && route.key === 'w
         <div class="panel mega">
           <div>
             <h4>{T.region}</h4>
-            <ul>{kysuce.slice(0, half).map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+            <ul>{kysuce.slice(0, half).map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{placeL(p.k, lang)}<span class="n">{p.n}</span></a></li>)}</ul>
           </div>
           <div>
             <h4 aria-hidden="true">&nbsp;</h4>
-            <ul>{kysuce.slice(half).map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+            <ul>{kysuce.slice(half).map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{placeL(p.k, lang)}<span class="n">{p.n}</span></a></li>)}</ul>
           </div>
           <div>
             <h4>{T.regions}</h4>
-            <ul>{places.filter(p => p.group === 'region').map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+            <ul>{places.filter(p => p.group === 'region').map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{placeL(p.k, lang)}<span class="n">{p.n}</span></a></li>)}</ul>
             <h4>{T.surroundings}</h4>
-            <ul>{places.filter(p => p.group === 'okolie').map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{p.sk}<span class="n">{p.n}</span></a></li>)}</ul>
+            <ul>{places.filter(p => p.group === 'okolie').map(p => <li><a href={url(lang, { key: 'place', id: p.k })}>{placeL(p.k, lang)}<span class="n">{p.n}</span></a></li>)}</ul>
           </div>
           <div class="maplink"><a href={url(lang, { key: 'places' })}>{T.map_link}</a></div>
         </div>

@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
 import { url, t, type Lang } from '../i18n/ui';
-import { PUBLIC, THEMES, PERIODS, TYPES, label, usedPlaces, placeName } from '../lib/data';
+import { PUBLIC, THEMES, PERIODS, TYPES, label, usedPlaces, placeL } from '../lib/data';
 const { lang } = Astro.props as { lang: Lang };
 const T = t(lang);
-const places = usedPlaces().sort((a, b) => placeName(a).localeCompare(placeName(b), 'sk'));
+const places = usedPlaces().sort((a, b) => placeL(a, lang).localeCompare(placeL(b, lang), lang));
 ---
 <Base lang={lang} route={{ key: 'works' }} title={T.all_works}>
   <div class="wrap">
@@ -13,7 +13,7 @@ const places = usedPlaces().sort((a, b) => placeName(a).localeCompare(placeName(
     <form class="filters" id="filters" role="search" onsubmit="return false">
       <label>{T.filter_theme}<select name="theme"><option value="">{T.filter_any}</option>{Object.keys(THEMES).map(k => <option value={k}>{label(lang, 'themes', k)}</option>)}</select></label>
       <label>{T.filter_period}<select name="period"><option value="">{T.filter_any}</option>{Object.keys(PERIODS).map(k => <option value={k}>{label(lang, 'periods', k)}</option>)}</select></label>
-      <label>{T.filter_place}<select name="place"><option value="">{T.filter_any}</option>{places.map(k => <option value={k}>{placeName(k)}</option>)}</select></label>
+      <label>{T.filter_place}<select name="place"><option value="">{T.filter_any}</option>{places.map(k => <option value={k}>{placeL(k, lang)}</option>)}</select></label>
       <label>{T.filter_type}<select name="type"><option value="">{T.filter_any}</option>{Object.keys(TYPES).filter(k => PUBLIC.some(w => w.type === k)).map(k => <option value={k}>{label(lang, 'types', k)}</option>)}</select></label>
       <span></span>
       <label class="text">{T.filter_text}<input type="search" name="q" autocomplete="off" /></label>

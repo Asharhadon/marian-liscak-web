@@ -19,7 +19,7 @@ places:
 citation: 'LIŠČÁK, Marián (aut. a zost.); PITOŇÁK, Jakub; HRUŠKOVÁ, Michaela Viktória: 45 rokov Múzea kysuckej dediny. Čadca : Kysucké múzeum, 2026. Náklad 1000 ks.'
 editions: []
 featured: false
-publisher: Kysucké múzeum v Čadci
+publisher: Kysucké múzeum
 address: Čadca
 needsCheck: "ISBN zatiaľ nie je doplnené; overiť stav vydania."
 lang: sk

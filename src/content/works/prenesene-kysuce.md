@@ -15,10 +15,10 @@ periods:
 places:
 - vychylovka
 - nova-bystrica
-citation: 'LIŠČÁK, Marián; JANÍK, Mário: Prenesené Kysuce – pôvodný zámer výstavby Múzea kysuckej dediny vo Vychylovke. 1. vyd. Čadca : Kysucké múzeum v Čadci, 2021. 255 s. ISBN 978-80-89751-30-3.'
+citation: 'LIŠČÁK, Marián; JANÍK, Mário: Prenesené Kysuce – pôvodný zámer výstavby Múzea kysuckej dediny vo Vychylovke. 1. vyd. Čadca : Kysucké múzeum, 2021. 255 s. ISBN 978-80-89751-30-3.'
 editions: []
 categoryCode: AAB
-publisher: Kysucké múzeum v Čadci
+publisher: Kysucké múzeum
 address: Čadca
 pagesTotal: 255
 isbn: 978-80-89751-30-3

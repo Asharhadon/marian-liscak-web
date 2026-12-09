@@ -17,7 +17,7 @@ places:
 - kysuce
 - cadca
 - kysucke-nove-mesto
-citation: 'LIŠČÁK, Marián: Dejiny zdravotníctva na Kysuciach do roku 1918. In: HOMOLA, Vladimír; TURÓCI, Martin: Kysucká nemocnica s poliklinikou Čadca 1968 – 2018. Čadca : Kysucká nemocnica a Kysucké múzeum v Čadci, 2019. 255 s. ISBN 978-80-88708-65-0. s. 7 – 24.'
+citation: 'LIŠČÁK, Marián: Dejiny zdravotníctva na Kysuciach do roku 1918. In: HOMOLA, Vladimír; TURÓCI, Martin: Kysucká nemocnica s poliklinikou Čadca 1968 – 2018. Čadca : Kysucká nemocnica a Kysucké múzeum, 2019. 255 s. ISBN 978-80-88708-65-0. s. 7 – 24.'
 editions: []
 categoryCode: ABD
 container: 'HOMOLA, Vladimír; TURÓCI, Martin: Kysucká nemocnica s poliklinikou Čadca 1968 – 2018'

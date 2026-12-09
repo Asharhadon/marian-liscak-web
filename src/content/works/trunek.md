@@ -16,10 +16,10 @@ periods:
 - p1800
 places:
 - kysuce
-citation: 'LIŠČÁK, Marián: „Trunek“. Výroba a distribúcia alkoholu na Kysuciach do polovice 19. storočia. Čadca : Kysucké múzeum v Čadci, 2026. 144 s. ISBN 978-80-89751-37-2. (Recenzenti: Mgr. Alica Kurhajcová, PhD., prof. PhDr. Dušan Škvarna, PhD.)'
+citation: 'LIŠČÁK, Marián: „Trunek“. Výroba a distribúcia alkoholu na Kysuciach do polovice 19. storočia. Čadca : Kysucké múzeum, 2026. 144 s. ISBN 978-80-89751-37-2. (Recenzenti: Mgr. Alica Kurhajcová, PhD., prof. PhDr. Dušan Škvarna, PhD.)'
 editions: []
 categoryCode: AAB
-publisher: Kysucké múzeum v Čadci
+publisher: Kysucké múzeum
 address: Čadca
 pagesTotal: 144
 isbn: 978-80-89751-37-2

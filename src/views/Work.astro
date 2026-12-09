@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import WorkList from '../components/WorkList.astro';
 import { url, t, LANGS, type Lang } from '../i18n/ui';
-import { PUBLIC, label, titleOf, abstractOf, placeName, type Work } from '../lib/data';
+import { PUBLIC, label, titleOf, abstractOf, placeL, type Work } from '../lib/data';
 import { SITE } from '../site.config';
 const { lang, work: w } = Astro.props as { lang: Lang; work: Work };
 const T = t(lang);
@@ -19,7 +19,7 @@ const jsonld = {
   author: w.authors.map(a => ({ '@type': 'Person', name: a.split(',').reverse().join(' ').trim() })),
   ...(w.abstract && { abstract: w.abstract }), ...(w.keywords && { keywords: w.keywords.join(', ') }),
   ...(w.isbn && { isbn: w.isbn }), ...(w.container && { isPartOf: { '@type': 'CreativeWork', name: w.container } }),
-  about: w.places.map(placeName), url: new URL(url('sk', { key: 'work', id: w.id }), SITE.url).href,
+  about: w.places.map(k => placeL(k, 'sk')), url: new URL(url('sk', { key: 'work', id: w.id }), SITE.url).href,
 };
 ---
 <Base lang={lang} route={{ key: 'work', id: w.id }} title={title} description={ab.text?.slice(0, 200)}>
@@ -69,7 +69,7 @@ const jsonld = {
         <dl>
           {w.themes.length > 0 && <><dt>{T.themes}</dt><dd>{w.themes.map(k => <a class="pill" href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}</a>)}</dd></>}
           {w.periods.length > 0 && <><dt>{T.periods}</dt><dd>{w.periods.map(k => <a class="pill" href={url(lang, { key: 'period', id: k })}>{label(lang, 'periods', k)}</a>)}</dd></>}
-          {w.places.length > 0 && <><dt>{T.places}</dt><dd lang="sk">{w.places.map(k => <a class="pill" href={url(lang, { key: 'place', id: k })}>{placeName(k)}</a>)}</dd></>}
+          {w.places.length > 0 && <><dt>{T.places}</dt><dd>{w.places.map(k => <a class="pill" href={url(lang, { key: 'place', id: k })}>{placeL(k, lang)}</a>)}</dd></>}
           {w.publisher && <><dt>{T.publisher}</dt><dd lang="sk">{w.publisher}{w.address ? `, ${w.address}` : ''}</dd></>}
           {(w.pages || w.pagesTotal) && <><dt>{T.pages}</dt><dd>{w.pages ? `s. ${w.pages}` : `${w.pagesTotal} s.`}</dd></>}
           {w.isbn && <><dt>ISBN</dt><dd>{w.isbn}</dd></>}

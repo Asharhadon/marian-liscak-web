@@ -2,7 +2,8 @@ import places from '../data/places.json';
 import themes from '../data/themes.json';
 import periods from '../data/periods.json';
 import types from '../data/types.json';
-import { TAX_EXTRA, type Lang } from '../i18n/ui';
+import titles from '../data/titles.json';
+import { TAX_EXTRA, THEME_HINTS, PLACE_TXT, type Lang } from '../i18n/ui';
 
 export type Work = {
   id: string; title: string; titleEn?: string; year: number; yearUncertain?: boolean;
@@ -44,11 +45,20 @@ export function label(lang: Lang, kind: 'themes' | 'periods' | 'types', key: str
   return (TAX_EXTRA as any)[lang]?.[kind]?.[key] ?? src[key]?.en ?? key;
 }
 export const placeName = (k: string) => PLACES[k]?.sk ?? k;
+export function placeL(k: string, lang: Lang): string {
+  let n = PLACES[k]?.sk ?? k;
+  for (const [a, b] of Object.entries(PLACE_TXT[lang] || {})) n = n.replace(a, b);
+  return n;
+}
+export const hintOf = (lang: Lang, k: string) => lang === 'sk' ? THEMES[k]?.hint : (THEME_HINTS as any)[lang]?.[k] ?? THEMES[k]?.hint;
 
 export function titleOf(w: Work, lang: Lang): string {
   if (lang === 'sk') return w.title;
-  return w.translations[lang]?.title || w.titleEn || w.title;
+  const tt = (titles as Record<string, Partial<Record<Lang, string>>>)[w.id]?.[lang];
+  if (lang === 'en') return w.translations.en?.title || w.titleEn || tt || w.title;
+  return w.translations[lang]?.title || tt || w.title;
 }
+export const hasTitle = (w: Work, lang: Lang) => lang === 'sk' || titleOf(w, lang) !== w.title || !!(w.titleEn && lang === 'en');
 export function abstractOf(w: Work, lang: Lang) {
   if (lang === 'sk') return { text: w.abstract, kw: w.keywords, lang: 'sk' };
   if (w.abstractEn) return { text: w.abstractEn, kw: w.keywordsEn, lang: 'en' };
