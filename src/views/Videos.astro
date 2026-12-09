@@ -9,16 +9,26 @@ const T = t(lang);
 // src/data/videos.json vytvára pri builde skript scripts/fetch-youtube.mjs (najnovšie videá z kanála)
 let feed: { id: string; title: string; published: string }[] = [];
 try { feed = JSON.parse(fs.readFileSync('src/data/videos.json', 'utf8')); } catch { }
-const linked = PUBLIC.filter(w => w.type === 'video');
+// src/data/videos-all.json = úplný zoznam videí z kanála (ručne zachytený 9. 12. 2026) + odkaz na súvisiaci text
+type V = { id: string; title: string; published: string; work?: string };
+let all: V[] = [];
+try { all = JSON.parse(fs.readFileSync('src/data/videos-all.json', 'utf8')); } catch { }
+const known = new Set(all.map(v => v.id));
+for (const f of feed) if (!known.has(f.id)) all.push(f);
+all.sort((a, b) => b.published.localeCompare(a.published));
+const ids = new Set(PUBLIC.map(w => w.id));
+const years = [...new Set(all.map(v => v.published.slice(0, 4)))];
+const linked = PUBLIC.filter(w => w.type === 'video' && !all.some(v => v.work === w.id));
 ---
 <Base lang={lang} route={{ key: 'videos' }} title={T.nav_videos}>
   <div class="wrap">
     <header class="page-head"><h1>{T.nav_videos}</h1><p>{T.videos_intro}</p><p class="sans"><a href={SITE.youtubeUrl}>{T.channel}: Zabudnuté dejiny Kysúc</a></p></header>
-    {feed.length > 0 && <div class="videos">
-      {feed.map(v => <div class="video" data-yt={v.id}>
+    {years.map(y => <section class="section"><h2>{y}</h2><div class="videos">
+      {all.filter(v => v.published.startsWith(y)).map(v => <div class="video" data-yt={v.id}>
         <button type="button" aria-label={`${T.play}: ${v.title}`} style={`background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`}></button>
-        <p lang="sk">{v.title}</p><span class="vd">{new Date(v.published).toLocaleDateString(lang)}</span></div>)}
-    </div>}
+        <p lang="sk">{v.title}</p><span class="vd">{new Date(v.published).toLocaleDateString(lang)}</span>
+        {v.work && ids.has(v.work) && <p class="sans"><a href={url(lang, { key: 'work', id: v.work })}>{T.related}</a></p>}</div>)}
+    </div></section>)}
     {linked.length > 0 && <section class="section"><h2>{T.related}</h2>
       <ul>{linked.map(w => <li><a href={url(lang, { key: 'work', id: w.id })}>{titleOf(w, lang)}</a> <span class="muted">({w.year})</span></li>)}</ul></section>}
   </div>
