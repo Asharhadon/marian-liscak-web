@@ -13,152 +13,152 @@
  },
  "cadca": {
   "sk": "Čadca",
-  "lat": 49.4377,
-  "lon": 18.7898,
+  "lat": 49.4375,
+  "lon": 18.7896,
   "group": "obec"
  },
  "kysucke-nove-mesto": {
   "sk": "Kysucké Nové Mesto",
-  "lat": 49.3008,
-  "lon": 18.7856,
+  "lat": 49.2999,
+  "lon": 18.7865,
   "group": "obec"
  },
  "krasno": {
   "sk": "Krásno nad Kysucou",
-  "lat": 49.3956,
-  "lon": 18.8357,
+  "lat": 49.3897,
+  "lon": 18.8322,
   "group": "obec"
  },
  "stara-bystrica": {
   "sk": "Stará Bystrica",
-  "lat": 49.3436,
-  "lon": 18.907,
+  "lat": 49.3461,
+  "lon": 18.9381,
   "group": "obec"
  },
  "nova-bystrica": {
   "sk": "Nová Bystrica",
-  "lat": 49.3655,
-  "lon": 19.138,
+  "lat": 49.345,
+  "lon": 19.0111,
   "group": "obec"
  },
  "vychylovka": {
   "sk": "Vychylovka",
-  "lat": 49.3667,
-  "lon": 19.0839,
+  "lat": 49.3753,
+  "lon": 19.0659,
   "group": "obec"
  },
  "riecnica": {
   "sk": "Riečnica (zatopená)",
-  "lat": 49.383,
-  "lon": 19.045,
+  "lat": 49.3259,
+  "lon": 19.0837,
   "group": "obec"
  },
  "harvelka": {
   "sk": "Harvelka / Oselnica",
-  "lat": 49.379,
-  "lon": 19.02,
+  "lat": 49.3459,
+  "lon": 19.0973,
   "group": "obec"
  },
  "zborov": {
   "sk": "Zborov nad Bystricou",
-  "lat": 49.372,
-  "lon": 18.907,
+  "lat": 49.3841,
+  "lon": 18.8796,
   "group": "obec"
  },
  "klubina": {
   "sk": "Klubina",
-  "lat": 49.362,
-  "lon": 18.962,
+  "lat": 49.354,
+  "lon": 18.8941,
   "group": "obec"
  },
  "rakova": {
   "sk": "Raková",
-  "lat": 49.4447,
-  "lon": 18.7344,
+  "lat": 49.4432,
+  "lon": 18.7346,
   "group": "obec"
  },
  "stazkov": {
   "sk": "Staškov",
-  "lat": 49.43,
-  "lon": 18.7148,
+  "lat": 49.4236,
+  "lon": 18.6951,
   "group": "obec"
  },
  "vysoka": {
   "sk": "Vysoká nad Kysucou",
-  "lat": 49.3833,
-  "lon": 18.5747,
+  "lat": 49.3804,
+  "lon": 18.5512,
   "group": "obec"
  },
  "svrcinovec": {
   "sk": "Svrčinovec",
-  "lat": 49.4806,
-  "lon": 18.7914,
+  "lat": 49.4808,
+  "lon": 18.793,
   "group": "obec"
  },
  "skalite": {
   "sk": "Skalité",
-  "lat": 49.4983,
-  "lon": 18.8981,
+  "lat": 49.4971,
+  "lon": 18.8979,
   "group": "obec"
  },
  "zakopcie": {
   "sk": "Zákopčie",
-  "lat": 49.4083,
-  "lon": 18.7208,
+  "lat": 49.4064,
+  "lon": 18.7306,
   "group": "obec"
  },
  "oscadnica": {
   "sk": "Oščadnica",
-  "lat": 49.44,
-  "lon": 18.88,
+  "lat": 49.4366,
+  "lon": 18.8829,
   "group": "obec"
  },
  "turzovka": {
   "sk": "Turzovka",
-  "lat": 49.4044,
-  "lon": 18.6253,
+  "lat": 49.4051,
+  "lon": 18.6263,
   "group": "obec"
  },
  "oskerda": {
   "sk": "Oškerda (Kysucké Nové Mesto)",
-  "lat": 49.311,
-  "lon": 18.762,
+  "lat": 49.2773,
+  "lon": 18.768,
   "group": "obec"
  },
  "teplicka": {
   "sk": "Teplička nad Váhom (panstvo)",
-  "lat": 49.2142,
-  "lon": 18.7953,
+  "lat": 49.2252,
+  "lon": 18.7944,
   "group": "okolie"
  },
  "strecno": {
   "sk": "Strečno (panstvo)",
-  "lat": 49.1758,
-  "lon": 18.8647,
+  "lat": 49.188,
+  "lon": 18.8643,
   "group": "okolie"
  },
  "budatin": {
   "sk": "Budatín (panstvo)",
-  "lat": 49.2392,
-  "lon": 18.7428,
+  "lat": 49.2383,
+  "lon": 18.7406,
   "group": "okolie"
  },
  "stary-hrad": {
   "sk": "Starý hrad (panstvo)",
-  "lat": 49.195,
-  "lon": 18.893,
+  "lat": 49.178,
+  "lon": 18.8908,
   "group": "okolie"
  },
  "varin": {
   "sk": "Varín",
-  "lat": 49.2075,
-  "lon": 18.8714,
+  "lat": 49.2014,
+  "lon": 18.8699,
   "group": "okolie"
  },
  "zilina": {
   "sk": "Žilina",
-  "lat": 49.2231,
-  "lon": 18.7394,
+  "lat": 49.2235,
+  "lon": 18.7393,
   "group": "okolie"
  }
 }
