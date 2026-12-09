@@ -6,7 +6,7 @@ Statický web (Astro 5) s portfóliom štúdií, článkov, kníh a videí o dej
 
 | Cesta | Obsah |
 |---|---|
-| `src/content/works/*.md` | **163 diel** – jeden súbor = jedna práca (hlavička s metadátami + pri článkoch plný text) |
+| `src/content/works/*.md` | **166 diel** – jeden súbor = jedna práca (hlavička s metadátami + pri článkoch plný text) |
 | `src/content/translations/en/*.md` | anglické preklady plných textov (11 článkov) |
 | `src/data/places.json` | obce a súradnice pre mapu |
 | `src/data/themes.json`, `periods.json`, `types.json` | 4 osi triedenia (témy, obdobia, typy; obce sú v places.json) |
