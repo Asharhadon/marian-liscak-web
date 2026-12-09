@@ -194,16 +194,16 @@ export const TAX_EXTRA: Record<'hu' | 'pl' | 'de', { themes: Record<string, stri
   hu: {
     themes: { hosp: 'Gazdaságtörténet', cirk: 'Egyháztörténet és szakrális emlékek', soc: 'Társadalomtörténet és mindennapok', slachta: 'Nemesség, uradalmak és igazgatás', doprava: 'Közlekedés és technika', vojny: 'Háborúk, hadsereg és emlékezet', pravo: 'Jog, igazságszolgáltatás és betyárvilág', pramene: 'Források, forráskiadások és muzeológia' },
     periods: { p17: '17. század', p18: '18. század', p1800: '1800–1848', p1848: '1848–1918', p1918: '1918 után' },
-    types: { studia: 'Tanulmány', clanok: 'Cikk', kapitola: 'Könyvfejezet', kniha: 'Könyv', edicia: 'Forráskiadás', video: 'Videó', ina: 'Egyéb' },
+    types: { studia: 'Tanulmány', clanok: 'Cikk', kapitola: 'Könyvfejezet', kniha: 'Könyv', brozura: 'Füzet', edicia: 'Forráskiadás', video: 'Videó', ina: 'Egyéb' },
   },
   pl: {
     themes: { hosp: 'Historia gospodarcza', cirk: 'Historia Kościoła i zabytki sakralne', soc: 'Historia społeczna i codzienność', slachta: 'Szlachta, dobra i administracja', doprava: 'Komunikacja i technika', vojny: 'Wojny, wojsko i pamięć', pravo: 'Prawo, sądownictwo i zbójnictwo', pramene: 'Źródła, edycje i muzealnictwo' },
     periods: { p17: 'XVII wiek', p18: 'XVIII wiek', p1800: '1800–1848', p1848: '1848–1918', p1918: 'po 1918' },
-    types: { studia: 'Studium', clanok: 'Artykuł', kapitola: 'Rozdział w monografii', kniha: 'Książka', edicia: 'Edycja źródła', video: 'Wideo', ina: 'Inne' },
+    types: { studia: 'Studium', clanok: 'Artykuł', kapitola: 'Rozdział w monografii', kniha: 'Książka', brozura: 'Broszura', edicia: 'Edycja źródła', video: 'Wideo', ina: 'Inne' },
   },
   de: {
     themes: { hosp: 'Wirtschaftsgeschichte', cirk: 'Kirchengeschichte und Sakraldenkmäler', soc: 'Sozialgeschichte und Alltag', slachta: 'Adel, Herrschaften und Verwaltung', doprava: 'Verkehr und Technik', vojny: 'Kriege, Militär und Erinnerung', pravo: 'Recht, Justiz und Räuberwesen', pramene: 'Quellen, Editionen und Museumsarbeit' },
     periods: { p17: '17. Jahrhundert', p18: '18. Jahrhundert', p1800: '1800–1848', p1848: '1848–1918', p1918: 'nach 1918' },
-    types: { studia: 'Studie', clanok: 'Artikel', kapitola: 'Buchkapitel', kniha: 'Buch', edicia: 'Quellenedition', video: 'Video', ina: 'Sonstiges' },
+    types: { studia: 'Studie', clanok: 'Artikel', kapitola: 'Buchkapitel', kniha: 'Buch', brozura: 'Broschüre', edicia: 'Quellenedition', video: 'Video', ina: 'Sonstiges' },
   },
 };

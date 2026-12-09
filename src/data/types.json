@@ -15,6 +15,10 @@
   "sk": "Kniha",
   "en": "Book"
  },
+ "brozura": {
+  "sk": "Brožúra",
+  "en": "Booklet"
+ },
  "edicia": {
   "sk": "Edícia prameňa",
   "en": "Source edition"

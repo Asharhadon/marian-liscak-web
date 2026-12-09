@@ -6,7 +6,7 @@ interface Props { lang: Lang; route: Route; altRoutes?: Partial<Record<Lang, str
 const { lang, route, altRoutes } = Astro.props;
 const T = t(lang);
 const n = (f: (w: any) => boolean) => PUBLIC.filter(f).length;
-const typeOrder = ['studia', 'kapitola', 'clanok', 'edicia', 'kniha', 'video'];
+const typeOrder = ['studia', 'kapitola', 'clanok', 'edicia', 'kniha', 'brozura', 'video'];
 const places = Object.entries(PLACES).map(([k, v]) => ({ k, ...v, n: byPlace(k).length })).filter(p => p.n > 0).sort((a, b) => a.sk.localeCompare(b.sk, 'sk'));
 const kysuce = places.filter(p => p.group === 'obec');
 const half = Math.ceil(kysuce.length / 2);

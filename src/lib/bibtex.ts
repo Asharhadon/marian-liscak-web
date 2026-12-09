@@ -2,7 +2,7 @@ import type { Work } from './data';
 const esc = (s: string) => s.replace(/[{}]/g, '').replace(/&/g, '\\&').replace(/%/g, '\\%');
 export function bibKey(w: Work) { return `liscak${w.year}${w.id.replace(/[^a-z0-9]/g, '').slice(0, 18)}`; }
 export function bibEntry(w: Work, siteUrl: string): string {
-  const type = w.type === 'kniha' ? 'book' : w.type === 'kapitola' ? 'incollection' : w.type === 'ina' && w.subtype === 'dizertačná práca' ? 'phdthesis'
+  const type = w.type === 'kniha' ? 'book' : w.type === 'brozura' ? 'booklet' : w.type === 'kapitola' ? 'incollection' : w.type === 'ina' && w.subtype === 'dizertačná práca' ? 'phdthesis'
     : (w.type === 'studia' && w.volume) || w.categoryCode === 'AED' || w.categoryCode === 'BDF' ? 'article' : w.type === 'studia' ? 'incollection' : 'misc';
   const f: Record<string, string | undefined> = {
     author: w.authors.map(a => a.replace(/\s*\(a kol\.\)/, '')).join(' and '),

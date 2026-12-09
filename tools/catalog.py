@@ -46,9 +46,6 @@ w('stopy-nedavnej-minulosti', 'Stopy nedávnej minulosti – Fragmenty z pamäti
   ['soc', 'pramene'], ['p1918'], ['bystricka-dolina'], [153], role='editor',
   titleEn='Traces of the Recent Past: Fragments from the Memory of the Inhabitants of the Bystrica Valley',
   publisher='Spolok priateľov Bystrickej doliny', address='Nová Bystrica', isbn='978-80-972083-0-1', pagesTotal=154)
-w('slovensky-orloj', 'Slovenský orloj v Starej Bystrici', 2016, 'kniha', ['doprava', 'cirk'], ['p1918'], ['stara-bystrica'], [154],
-  authors=['Podmanický, Ján', 'Liščák, Marián'], titleEn='The Slovak Astronomical Clock in Stará Bystrica',
-  publisher='Slovakia Art Plus', address='Stará Bystrica', isbn='978-80-972225-1-2', pagesTotal=35)
 
 # ---------------- KAPITOLY ----------------
 w('vystahovalectvo-usa-vychodne-kysuce', 'Vysťahovalectvo do USA z oblasti východných Kysúc v období prvej štvrtiny 20. storočia', 2012, 'kapitola',
@@ -376,7 +373,7 @@ nw('zborov-monografia', 'Zborov nad Bystricou v premenách času: monografia obc
    ['p17', 'p18', 'p1800', 'p1848', 'p1918'], ['zborov'], [26], authors=['Liščák, Marián (a kol.)'], role='hlavný autor a zostavovateľ',
    publisher='Obec Zborov nad Bystricou', address='Zborov nad Bystricou', isbn='978-80-570-6229-5', pagesTotal=519, featured=True,
    titleEn='Zborov nad Bystricou through the Changes of Time: A Village Monograph')
-nw('alojz-funak', 'Alojz Fuňák', 2024, 'kniha', ['soc'], ['p1918'], ['zborov'], [228], authors=['Liščák, Marián', 'Fuňáková, Malvína'],
+nw('alojz-funak', 'Alojz Fuňák', 2024, 'brozura', ['soc'], ['p1918'], ['zborov'], [228], authors=['Liščák, Marián', 'Fuňáková, Malvína'],
    publisher='Obec Zborov nad Bystricou', address='Zborov nad Bystricou', pagesTotal=12, titleEn='Alojz Fuňák')
 
 # --- kapitoly ---

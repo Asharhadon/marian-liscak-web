@@ -3,7 +3,7 @@ title: Alojz Fuňák
 titleEn: Alojz Fuňák
 year: 2024
 yearUncertain: false
-type: kniha
+type: brozura
 status: published
 authors:
 - Liščák, Marián
