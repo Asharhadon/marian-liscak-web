@@ -35,7 +35,7 @@ export function url(lang: Lang, r: Route): string {
 }
 
 const sk = {
-  hero_kicker: 'Kysucké múzeum v Čadci', hero_title: 'Zabudnuté dejiny Kysúc, prečítané z archívov',
+  hero_title: 'Zabudnuté dejiny Kysúc',
   hero_lead: 'Štúdie, knihy a články o obciach, panstvách a ľuďoch severozápadného Slovenska v 17. – 19. storočí. Z urbárov, obecných účtov a súdnych spisov.',
   search_ph: 'Obec, priezvisko, téma… napr. Riečnica', search_btn: 'Hľadať', quick: ['Zbojníci', 'Cholera', 'Krčmy', 'Valasi', 'Richtári'],
   browse_periods: 'Prechádzať podľa obdobia', latest_works: 'Najnovšie práce', show_all: 'Zobraziť všetky', books_n: (n: number) => `${n} kníh a monografií`,
@@ -71,7 +71,7 @@ const sk = {
 type Dict = typeof sk;
 
 const en: Dict = {
-  hero_kicker: 'Kysuce Museum, Čadca', hero_title: 'The forgotten history of Kysuce, read from the archives',
+  hero_title: 'The forgotten history of Kysuce',
   hero_lead: 'Studies, books and articles on the villages, estates and people of north-western Slovakia in the 17th–19th centuries, drawn from urbaria, village accounts and court records.',
   search_ph: 'Village, surname, topic… e.g. Riečnica', search_btn: 'Search', quick: ['Brigands', 'Cholera', 'Taverns', 'Vlachs', 'Mayors'],
   browse_periods: 'Browse by period', latest_works: 'Latest works', show_all: 'Show all', books_n: (n: number) => `${n} books`,

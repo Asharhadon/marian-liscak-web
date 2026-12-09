@@ -20,14 +20,8 @@ const searchUrl = url(lang, { key: 'search' });
   <div class="band">
     <div class="wrap hero2">
       <div>
-        <p class="kicker">{T.hero_kicker}</p>
         <h1>{T.hero_title}</h1>
         <p class="lead">{T.hero_lead}</p>
-        <form class="searchbar" action={searchUrl} method="get" role="search">
-          <input type="search" name="q" placeholder={T.search_ph} aria-label={T.nav_search} />
-          <button type="submit">{T.search_btn}</button>
-        </form>
-        <div class="chips">{T.quick.map((q: string) => <a class="chip" href={`${searchUrl}?q=${encodeURIComponent(q)}`}>{q}</a>)}</div>
       </div>
       <div><Map lang={lang} dark /></div>
     </div>
