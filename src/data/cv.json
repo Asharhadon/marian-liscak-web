@@ -1,37 +1,106 @@
 {
-  "education": [
-    {"years": "2012 – 2015", "sk": "Doktorandské štúdium (PhD.), slovenské dejiny – Filozofická fakulta Univerzity Mateja Bela v Banskej Bystrici", "en": "Doctoral studies (PhD), Slovak history – Faculty of Arts, Matej Bel University, Banská Bystrica"},
-    {"years": "2010 – 2012", "sk": "Rigorózne štúdium (PhDr.), história – FF UMB v Banskej Bystrici", "en": "Rigorosum (PhDr.), history – Faculty of Arts, Matej Bel University"},
-    {"years": "2008 – 2010", "sk": "Magisterské štúdium, história – FF UMB v Banskej Bystrici", "en": "Master's studies, history – Faculty of Arts, Matej Bel University"},
-    {"years": "2005 – 2008", "sk": "Bakalárske štúdium, muzeológia – FF UMB v Banskej Bystrici", "en": "Bachelor's studies, museology – Faculty of Arts, Matej Bel University"}
-  ],
-  "experience": [
-    {"years": "od 2019", "yearsEn": "since 2019", "sk": "Historik, kurátor, vedúci oddelenia spoločenských vied a fondov, zástupca riaditeľa – Kysucké múzeum v Čadci", "en": "Historian, curator, head of the Department of Social Sciences and Collections, deputy director – Kysuce Museum in Čadca"},
-    {"years": "2017 – 2019", "sk": "Historik, kurátor – Kysucké múzeum v Čadci", "en": "Historian, curator – Kysuce Museum in Čadca"},
-    {"years": "2016", "sk": "Manažér pre občianske vzdelávanie a projektovú činnosť – Kysucké kultúrne stredisko v Čadci", "en": "Manager for civic education and projects – Kysuce Cultural Centre, Čadca"},
-    {"years": "2012 – 2015", "sk": "Interný doktorand – FF UMB v Banskej Bystrici", "en": "Full-time doctoral researcher – Faculty of Arts, Matej Bel University"}
-  ],
-  "stays": [
-    {"years": "2024", "sk": "University of Ottawa, Kanada (14. 4. – 5. 5. 2024, Margita Stolarik Memorial Scholarship and Research Bursary)", "en": "University of Ottawa, Canada (14 April – 5 May 2024, Margita Stolarik Memorial Scholarship and Research Bursary)"},
-    {"years": "2014", "sk": "Magyar Nemzeti Levéltár, Budapešť (1. – 5. 12. 2014)", "en": "Hungarian National Archives, Budapest (1–5 December 2014)"},
-    {"years": "2013", "sk": "University of Ottawa, Kanada (november 2013)", "en": "University of Ottawa, Canada (November 2013)"}
-  ],
-  "activities": [
-    {"sk": "Zakladateľ a predseda Spolku priateľov Bystrickej doliny (záchrana pamiatok, popularizácia regionálnych dejín)", "en": "Founder and chair of the Friends of the Bystrica Valley association (heritage protection, regional history)"},
-    {"sk": "Autor YouTube kanála Zabudnuté dejiny Kysúc – 134 popularizačných videí (stav k 4. 12. 2026)", "en": "Author of the YouTube channel Zabudnuté dejiny Kysúc – 134 videos (as of 4 Dec 2026)"},
-    {"sk": "Člen redakčnej rady Kysuckého múzejníka a vedeckej rady Kysuckého múzea", "en": "Member of the editorial board of Kysucký múzejník and of the Kysuce Museum scientific council"},
-    {"sk": "Oponent a člen komisií na obhajobách dizertačných prác (FHV ŽU 2023, FF UCM 2024, ŽU 2025)", "en": "Examiner and committee member at doctoral defences (University of Žilina 2023, 2025; University of SS. Cyril and Methodius 2024)"},
-    {"sk": "Spoluorganizátor seminára „Zbojníci na Kysuciach a okolí“ (Kysucké múzeum a Muzeum Těšínska, 19. 11. 2026); člen organizačného výboru Vychylovskej osmičky, porotca Rozprávačského Lodna", "en": "Co-organiser of the seminar “Brigands in Kysuce and Surroundings” (Kysuce Museum and Muzeum Těšínska, 19 Nov 2026); organising committee of Vychylovská osmička, juror of Rozprávačské Lodno"}
-  ],
-  "exhibitions": [
-    {"sk": "Ornament – spoluautor; Západoslovenské múzeum v Trnave a Tekovské múzeum (2023), Malokarpatské múzeum v Pezinku (2026), Kaštieľ Radoľa (s M. Krkoškovou, 14. 9. 2026 – 10. 1. 2027)", "en": "Ornament – co-author; Trnava, Tekov Museum (2023), Pezinok (2026), Radoľa Manor (with M. Krkošková, 14 Sep 2026 – 10 Jan 2027)"},
-    {"sk": "Stolárikovci – Z Kysúc do Kanady – autor; Kysucké múzeum v Čadci (2024), Stará Bystrica, Zákopčie, Turzovka (2025)", "en": "The Stolárik Family – From Kysuce to Canada – author; Kysuce Museum (2024), Stará Bystrica, Zákopčie, Turzovka (2025)"},
-    {"sk": "Kysuce v tieni alkoholu – spoluautor (texty, sprievodné slovo); Kysucké múzeum v Čadci, od 11. 11. 2026", "en": "Kysuce in the Shadow of Alcohol – co-author (texts); Kysuce Museum, from 11 Nov 2026"}
-  ],
-  "grants": [
-    {"sk": "Kysuce v tieni alkoholu, Fond na podporu umenia (4.2.1), 2026 – autor publikácie a spoluautor výstavy", "en": "Kysuce in the Shadow of Alcohol, Slovak Arts Council (4.2.1), 2026 – author of the book, co-author of the exhibition"},
-    {"sk": "Stolárikovci – výskum vysťahovalectva z Kysúc do Kanady, Margita Stolarik Memorial Scholarship, University of Ottawa, 2024 – riešiteľ", "en": "The Stolárik family – research on emigration from Kysuce to Canada, Margita Stolarik Memorial Scholarship, University of Ottawa, 2024 – principal investigator"},
-    {"sk": "Prejavy manifestácie slovenskej a maďarskej identity v mestách severného Slovenska v 19. a na začiatku 20. storočia, VEGA 1/0352/14 (2014 – 2016)", "en": "Manifestations of Slovak and Hungarian identity in towns of northern Slovakia in the 19th and early 20th century, VEGA 1/0352/14 (2014–2016)"},
-    {"sk": "Historická pamäť a dejiny zahraničných Slovákov v 19. a prvej polovici 20. storočia, VEGA 1/0606/11 (2011 – 2013)", "en": "Historical memory and the history of Slovaks abroad in the 19th and first half of the 20th century, VEGA 1/0606/11 (2011–2013)"}
-  ]
+ "education": [
+  {
+   "years": "2012 – 2015",
+   "sk": "Doktorandské štúdium (PhD.), slovenské dejiny – Filozofická fakulta Univerzity Mateja Bela v Banskej Bystrici",
+   "en": "Doctoral studies (PhD), Slovak history – Faculty of Arts, Matej Bel University, Banská Bystrica"
+  },
+  {
+   "years": "2010 – 2012",
+   "sk": "Rigorózne štúdium (PhDr.), história – FF UMB v Banskej Bystrici",
+   "en": "Rigorosum (PhDr.), history – Faculty of Arts, Matej Bel University"
+  },
+  {
+   "years": "2008 – 2010",
+   "sk": "Magisterské štúdium, história – FF UMB v Banskej Bystrici",
+   "en": "Master's studies, history – Faculty of Arts, Matej Bel University"
+  },
+  {
+   "years": "2005 – 2008",
+   "sk": "Bakalárske štúdium, muzeológia – FF UMB v Banskej Bystrici",
+   "en": "Bachelor's studies, museology – Faculty of Arts, Matej Bel University"
+  }
+ ],
+ "experience": [
+  {
+   "years": "od 2019",
+   "yearsEn": "since 2019",
+   "sk": "Historik, kurátor, vedúci oddelenia spoločenských vied a fondov, zástupca riaditeľa – Kysucké múzeum",
+   "en": "Historian, curator, head of the Department of Social Sciences and Collections, deputy director – Kysuce Museum"
+  },
+  {
+   "years": "2017 – 2019",
+   "sk": "Historik, kurátor – Kysucké múzeum",
+   "en": "Historian, curator – Kysuce Museum"
+  },
+  {
+   "years": "2016",
+   "sk": "Manažér pre občianske vzdelávanie a projektovú činnosť – Kysucké kultúrne stredisko v Čadci",
+   "en": "Manager for civic education and projects – Kysuce Cultural Centre, Čadca"
+  },
+  {
+   "years": "2012 – 2015",
+   "sk": "Interný doktorand – FF UMB v Banskej Bystrici",
+   "en": "Full-time doctoral researcher – Faculty of Arts, Matej Bel University"
+  }
+ ],
+ "stays": [
+  {
+   "years": "2024",
+   "sk": "University of Ottawa, Kanada (14. 4. – 5. 5. 2024, Margita Stolarik Memorial Scholarship and Research Bursary)",
+   "en": "University of Ottawa, Canada (14 April – 5 May 2024, Margita Stolarik Memorial Scholarship and Research Bursary)"
+  },
+  {
+   "years": "2014",
+   "sk": "Magyar Nemzeti Levéltár, Budapešť (1. – 5. 12. 2014)",
+   "en": "Hungarian National Archives, Budapest (1–5 December 2014)"
+  },
+  {
+   "years": "2013",
+   "sk": "University of Ottawa, Kanada (november 2013)",
+   "en": "University of Ottawa, Canada (November 2013)"
+  }
+ ],
+ "activities": [
+  {
+   "sk": "Zakladateľ a predseda Spolku priateľov Bystrickej doliny (záchrana pamiatok, popularizácia regionálnych dejín)",
+   "en": "Founder and chair of the Friends of the Bystrica Valley association (heritage protection, regional history)"
+  },
+  {
+   "sk": "Autor YouTube kanála Zabudnuté dejiny Kysúc – 134 popularizačných videí (stav k 4. 12. 2026)",
+   "en": "Author of the YouTube channel Zabudnuté dejiny Kysúc – 134 videos (as of 4 Dec 2026)"
+  },
+  {
+   "sk": "Člen redakčnej rady Kysuckého múzejníka",
+   "en": "Member of the editorial board of Kysucký múzejník"
+  }
+ ],
+ "exhibitions": [
+  {
+   "sk": "Ornament – spoluautor; Západoslovenské múzeum v Trnave a Tekovské múzeum (2023), Malokarpatské múzeum v Pezinku (2026), Kaštieľ Radoľa (s M. Krkoškovou, 14. 9. 2026 – 10. 1. 2027)",
+   "en": "Ornament – co-author; Trnava, Tekov Museum (2023), Pezinok (2026), Radoľa Manor (with M. Krkošková, 14 Sep 2026 – 10 Jan 2027)"
+  },
+  {
+   "sk": "Stolárikovci – Z Kysúc do Kanady – autor; Kysucké múzeum (2024), Stará Bystrica, Zákopčie, Turzovka (2025)",
+   "en": "The Stolárik Family – From Kysuce to Canada – author; Kysuce Museum (2024), Stará Bystrica, Zákopčie, Turzovka (2025)"
+  },
+  {
+   "sk": "Kysuce v tieni alkoholu – spoluautor (texty, sprievodné slovo); Kysucké múzeum, od 11. 11. 2026",
+   "en": "Kysuce in the Shadow of Alcohol – co-author (texts); Kysuce Museum, from 11 Nov 2026"
+  }
+ ],
+ "grants": [
+  {
+   "sk": "Stolárikovci – výskum vysťahovalectva z Kysúc do Kanady, Margita Stolarik Memorial Scholarship, University of Ottawa, 2024 – riešiteľ",
+   "en": "The Stolárik family – research on emigration from Kysuce to Canada, Margita Stolarik Memorial Scholarship, University of Ottawa, 2024 – principal investigator"
+  },
+  {
+   "sk": "Prejavy manifestácie slovenskej a maďarskej identity v mestách severného Slovenska v 19. a na začiatku 20. storočia, VEGA 1/0352/14 (2014 – 2016)",
+   "en": "Manifestations of Slovak and Hungarian identity in towns of northern Slovakia in the 19th and early 20th century, VEGA 1/0352/14 (2014–2016)"
+  },
+  {
+   "sk": "Historická pamäť a dejiny zahraničných Slovákov v 19. a prvej polovici 20. storočia, VEGA 1/0606/11 (2011 – 2013)",
+   "en": "Historical memory and the history of Slovaks abroad in the 19th and first half of the 20th century, VEGA 1/0606/11 (2011–2013)"
+  }
+ ]
 }
