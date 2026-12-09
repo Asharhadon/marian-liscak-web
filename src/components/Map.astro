@@ -1,12 +1,12 @@
 ---
 import { url, t, type Lang } from '../i18n/ui';
 import { PLACES, byPlace } from '../lib/data';
-interface Props { lang: Lang; height?: string; }
-const { lang, height } = Astro.props;
+interface Props { lang: Lang; height?: string; dark?: boolean; }
+const { lang, height, dark } = Astro.props;
 const T = t(lang);
 const pts = Object.entries(PLACES).map(([k, v]) => ({ k, name: v.sk, lat: v.lat, lon: v.lon, group: v.group, n: byPlace(k).length, href: url(lang, { key: 'place', id: k }), label: T.works_count(byPlace(k).length) })).filter(p => p.n > 0);
 ---
-<div class="map" id="map" style={height ? `min-height:${height}` : undefined} data-points={JSON.stringify(pts)} role="region" aria-label={T.map_link}></div>
+<div class:list={["map", { dark }]} id="map" style={height ? `min-height:${height}` : undefined} data-points={JSON.stringify(pts)} role="region" aria-label={T.map_link}></div>
 <p class="map-caption">{T.map_hint}</p>
 <script>
   import L from 'leaflet';

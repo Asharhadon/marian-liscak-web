@@ -13,7 +13,7 @@ const T = t(lang);
   <script is:inline src="/pagefind/pagefind-ui.js"></script>
   <script is:inline>
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.PagefindUI) new PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true });
+      if (window.PagefindUI) { const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false, autofocus: true }); const q = new URLSearchParams(location.search).get('q'); if (q) ui.triggerSearch(q); }
       else document.getElementById('search').textContent = 'Vyhľadávanie funguje po spustení buildu (npm run build).';
     });
   </script>

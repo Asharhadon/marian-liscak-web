@@ -36,17 +36,22 @@ const jsonld = {
     <meta name="citation_language" content="sk" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
   </Fragment>
-  <div class="wrap">
+  <div class="band"><div class="wrap page-band work-head2">
     <nav class="breadcrumbs"><a href={url(lang, { key: 'works' })}>{T.all_works}</a> / <a href={url(lang, { key: 'type', id: w.type })}>{label(lang, 'types', w.type)}</a></nav>
-    <header class="work-head">
-      <p class="kind">{label(lang, 'types', w.type)}{w.subtype ? `, ${w.subtype}` : ''} · {w.year}{w.yearUncertain ? ` (${T.year_uncertain})` : ''} {statusTxt && <span class="badge">{statusTxt}</span>}</p>
-      <h1 data-pagefind-meta="title">{title}</h1>
-      {lang !== 'sk' && title !== w.title && <p class="orig" lang="sk">{w.title}</p>}
-      <p class="sans muted">{w.authors.map(a => a.split(',').reverse().join(' ').trim()).join(', ')}{w.role ? ` (${w.role})` : ''}</p>
-    </header>
+    <ul class="pills">
+      <li class="pill">{label(lang, 'types', w.type)}{w.subtype ? `, ${w.subtype}` : ''}</li>
+      <li class="pill">{w.year}{w.yearUncertain ? ` (${T.year_uncertain})` : ''}</li>
+      {w.container && <li class="pill" lang="sk">{w.container}</li>}
+      {statusTxt && <li class="pill warn">{statusTxt}</li>}
+    </ul>
+    <h1 data-pagefind-meta="title">{title}</h1>
+    {lang !== 'sk' && title !== w.title && <p class="orig" lang="sk">{w.title}</p>}
+    <p class="sans" style="font-size:1.1rem">{w.authors.map(a => a.split(',').reverse().join(' ').trim()).join(', ')}{w.role ? ` (${w.role})` : ''}</p>
+  </div></div>
+  <div class="wrap">
     <div class="work-layout">
       <div>
-        {ab.text && <section><h2>{T.abstract}</h2><p class="abstract" lang={ab.lang}>{ab.text}</p>{ab.kw && <p class="kw"><strong>{T.keywords}:</strong> <span lang={ab.lang}>{ab.kw.join(', ')}</span></p>}</section>}
+        {ab.text && <section><h2>{T.abstract}</h2><p class="abstract" lang={ab.lang}>{ab.text}</p>{ab.kw && <ul class="pills" aria-label={T.keywords} lang={ab.lang}>{ab.kw.map(k => <li class="pill">{k}</li>)}</ul>}</section>}
         {w.note && <p class="note" lang="sk">{w.note}</p>}
 
         {Body && <section class="prose" lang={lang === 'sk' ? 'sk' : lang}><h2>{T.full_text}</h2><Body /></section>}
@@ -55,16 +60,16 @@ const jsonld = {
         {w.youtube && <div class="video" style="max-width:40rem"><iframe src={`https://www.youtube-nocookie.com/embed/${w.youtube}`} title={title} loading="lazy" allowfullscreen></iframe></div>}
 
         {w.citation && <section><h2>{T.cite}</h2>
-          <div class="cite-box"><p id="cit" lang="sk">{w.citation}</p>
-            <div class="btns"><button class="btn" type="button" data-copy data-done={T.copied}>{T.copy}</button><a class="btn" href={`/bib/${w.id}.bib`} download>{T.bibtex}</a>{w.url && <a class="btn" href={w.url} rel="noopener">{T.online}</a>}</div>
+          <div class="cite-box"><div class="lbl">{T.cite_how}</div><p id="cit" lang="sk">{w.citation}</p>
+            <div class="btns"><button class="btn primary" type="button" data-copy data-done={T.copied}>{T.copy}</button><a class="btn" href={`/bib/${w.id}.bib`} download>{T.bibtex}</a>{w.url && <a class="btn" href={w.url} rel="noopener">{T.online}</a>}</div>
           </div></section>}
         {w.editions.length > 0 && <section><h3>{T.editions}</h3><ul class="editions" lang="sk">{w.editions.map(e => <li>{e.url ? <>{e.citation.replace(/<\s*https?:[^>]+>\.?/, '')} <a href={e.url} rel="noopener">{T.online}</a></> : e.citation}</li>)}</ul></section>}
       </div>
       <aside class="aside">
         <dl>
-          {w.themes.length > 0 && <><dt>{T.themes}</dt><dd>{w.themes.map(k => <a href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}</a>)}</dd></>}
-          {w.periods.length > 0 && <><dt>{T.periods}</dt><dd>{w.periods.map(k => <a href={url(lang, { key: 'period', id: k })}>{label(lang, 'periods', k)}</a>)}</dd></>}
-          {w.places.length > 0 && <><dt>{T.places}</dt><dd lang="sk">{w.places.map(k => <a href={url(lang, { key: 'place', id: k })}>{placeName(k)}</a>)}</dd></>}
+          {w.themes.length > 0 && <><dt>{T.themes}</dt><dd>{w.themes.map(k => <a class="pill" href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}</a>)}</dd></>}
+          {w.periods.length > 0 && <><dt>{T.periods}</dt><dd>{w.periods.map(k => <a class="pill" href={url(lang, { key: 'period', id: k })}>{label(lang, 'periods', k)}</a>)}</dd></>}
+          {w.places.length > 0 && <><dt>{T.places}</dt><dd lang="sk">{w.places.map(k => <a class="pill" href={url(lang, { key: 'place', id: k })}>{placeName(k)}</a>)}</dd></>}
           {w.publisher && <><dt>{T.publisher}</dt><dd lang="sk">{w.publisher}{w.address ? `, ${w.address}` : ''}</dd></>}
           {(w.pages || w.pagesTotal) && <><dt>{T.pages}</dt><dd>{w.pages ? `s. ${w.pages}` : `${w.pagesTotal} s.`}</dd></>}
           {w.isbn && <><dt>ISBN</dt><dd>{w.isbn}</dd></>}

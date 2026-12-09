@@ -33,7 +33,7 @@ export const WORKS: Work[] = Object.entries(mods).map(([p, m]) => {
 export const PUBLIC = WORKS.filter(w => w.status !== 'manuscript');
 
 export const PLACES = places as Record<string, { sk: string; lat: number; lon: number; group: string }>;
-export const THEMES = themes as Record<string, { sk: string; en: string; hint: string }>;
+export const THEMES = themes as Record<string, { sk: string; en: string; hint: string; color: string }>;
 export const PERIODS = periods as Record<string, { sk: string; en: string; from: number; to: number }>;
 export const TYPES = types as Record<string, { sk: string; en: string }>;
 

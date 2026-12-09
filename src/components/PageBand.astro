@@ -1,0 +1,11 @@
+---
+// Tmavý pás s nadpisom podstránky (podľa návrhu vo Figme)
+interface Props { title: string; lead?: string; lang?: string; }
+const { title, lead, lang } = Astro.props;
+---
+<div class="band"><div class="wrap page-band">
+  <slot name="before" />
+  <h1 lang={lang}>{title}</h1>
+  {lead && <p class="measure" style="font-size:1.15rem">{lead}</p>}
+  <slot />
+</div></div>

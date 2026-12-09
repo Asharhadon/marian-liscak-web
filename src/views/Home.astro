@@ -1,52 +1,96 @@
 ---
 import Base from '../layouts/Base.astro';
 import Map from '../components/Map.astro';
-import WorkList from '../components/WorkList.astro';
 import { url, t, type Lang } from '../i18n/ui';
 import { PUBLIC, THEMES, PERIODS, label, titleOf } from '../lib/data';
 import { SITE } from '../site.config';
+import fs from 'node:fs';
 const { lang } = Astro.props as { lang: Lang };
 const T = t(lang);
-const latest = PUBLIC.filter(w => w.status === 'published' && w.type !== 'ina').slice(0, 7);
-const featured = PUBLIC.filter(w => w.featured && w.type !== 'kniha').slice(0, 8);
+const latest = PUBLIC.filter(w => w.status !== 'manuscript' && w.type !== 'ina' && w.type !== 'video').slice(0, 6);
+const periodSub: Record<string, string> = { p17: '1600 – 1699', p18: '1700 – 1799', p1800: lang === 'sk' ? 'do revolúcie' : 'to the revolution', p1848: lang === 'sk' ? 'do vzniku ČSR' : 'to 1918', p1918: lang === 'sk' ? '20. storočie' : '20th century' };
 const pc = Object.keys(PERIODS).map(k => ({ k, n: PUBLIC.filter(w => w.periods.includes(k)).length }));
-const max = Math.max(...pc.map(p => p.n));
+const books = PUBLIC.filter(w => w.type === 'kniha').sort((a, b) => b.year - a.year);
+const cover = (id: string) => fs.existsSync(`public/covers/${id}.webp`) ? `/covers/${id}.webp` : null;
+let feed: { id: string; title: string }[] = [];
+try { feed = JSON.parse(fs.readFileSync('src/data/videos.json', 'utf8')).slice(0, 3); } catch { }
+const searchUrl = url(lang, { key: 'search' });
 ---
 <Base lang={lang} route={{ key: 'home' }}>
+  <div class="band">
+    <div class="wrap hero2">
+      <div>
+        <p class="kicker">{T.hero_kicker}</p>
+        <h1>{T.hero_title}</h1>
+        <p class="lead">{T.hero_lead}</p>
+        <form class="searchbar" action={searchUrl} method="get" role="search">
+          <input type="search" name="q" placeholder={T.search_ph} aria-label={T.nav_search} />
+          <button type="submit">{T.search_btn}</button>
+        </form>
+        <div class="chips">{T.quick.map((q: string) => <a class="chip" href={`${searchUrl}?q=${encodeURIComponent(q)}`}>{q}</a>)}</div>
+      </div>
+      <div><Map lang={lang} dark /></div>
+    </div>
+  </div>
+
   <div class="wrap">
-    <section class="hero">
-      <div>
-        <h1>{SITE.author}</h1>
-        <p class="tagline">{T.tagline}</p>
-        <p class="lead">{T.intro}</p>
-        <p class="sans"><a href={url(lang, { key: 'works' })}>{T.all_works}</a> ({PUBLIC.length}) &nbsp; <a href={url(lang, { key: 'books' })}>{T.nav_books}</a> &nbsp; <a href={SITE.youtubeUrl}>{T.channel}</a></p>
-      </div>
-      <div><Map lang={lang} /></div>
-    </section>
-
-    <section class="section">
-      <h2>{T.periods}</h2>
-      <div class="timeline">
-        {pc.map(p => <a href={url(lang, { key: 'period', id: p.k })}><strong>{label(lang, 'periods', p.k)}</strong>{T.works_count(p.n)}<div class="bar" style={`width:${Math.max(8, (p.n / max) * 100)}%`}></div></a>)}
+    <section class="sec">
+      <div class="sec-head"><h2>{T.browse_periods}</h2><a href={url(lang, { key: 'works' })}>{T.all_n(PUBLIC.length)}</a></div>
+      <div class="periods">
+        {pc.map(p => <a class="period" style={`--n:${p.n}`} href={url(lang, { key: 'period', id: p.k })}><span class="n">{p.n}</span><strong>{label(lang, 'periods', p.k)}</strong><span>{periodSub[p.k]}</span></a>)}
       </div>
     </section>
 
-    <section class="section cols">
-      <div>
-        <h2>{T.latest}</h2>
-        <WorkList lang={lang} works={latest} compact />
-      </div>
-      <div>
-        <h2>{T.featured}</h2>
-        <WorkList lang={lang} works={featured} compact />
+    <section class="sec">
+      <div class="sec-head"><h2>{T.latest_works}</h2><a href={url(lang, { key: 'works' })}>{T.show_all}</a></div>
+      <div class="cards">
+        {latest.map(w => (
+          <a class="card" href={url(lang, { key: 'work', id: w.id })}>
+            <span class="cm"><span class="dot" style={`background:${THEMES[w.themes[0]]?.color}`} aria-hidden="true"></span><b>{label(lang, 'types', w.type)}</b>{w.year}{w.status === 'inpress' && <span class="badge">{T.status_inpress}</span>}</span>
+            <span class="ct">{titleOf(w, lang)}</span>
+            {w.container && <span class="cs" lang="sk">{w.container}</span>}
+          </a>))}
       </div>
     </section>
 
-    <section class="section">
-      <h2>{T.themes}</h2>
-      <ul class="topics">
-        {Object.keys(THEMES).map(k => <li><a href={url(lang, { key: 'theme', id: k })}>{label(lang, 'themes', k)}</a> <span class="muted sans">({PUBLIC.filter(w => w.themes.includes(k)).length})</span><span class="hint" lang="sk">{THEMES[k].hint}</span></li>)}
-      </ul>
+    <section class="sec">
+      <div class="sec-head"><h2>{T.themes}</h2></div>
+      <div class="tiles">
+        {Object.keys(THEMES).map(k => (
+          <a class="tile" href={url(lang, { key: 'theme', id: k })}>
+            <span class="bar" style={`background:${THEMES[k].color}`} aria-hidden="true"></span>
+            <span><strong>{label(lang, 'themes', k)}</strong><small lang="sk">{THEMES[k].hint}</small></span>
+            <span class="n">{PUBLIC.filter(w => w.themes.includes(k)).length}</span>
+          </a>))}
+      </div>
     </section>
   </div>
+
+  <section class="band shelf-band">
+    <div class="wrap">
+      <div class="sec-head"><h2>{T.nav_books}</h2><span>{T.books_n(books.length)}</span></div>
+      <div class="shelf">
+        {books.map((b, i) => { const c = cover(b.id); return (
+          <article class="book"><a href={url(lang, { key: 'work', id: b.id })}>
+            {c ? <div class="cover img"><img src={c} alt="" loading="lazy" /></div>
+               : <div class={`cover c${i % 5}`} aria-hidden="true"><span class="ct" lang="sk">{b.title.split(/ – |: |\. /)[0]}</span><span class="ca">{b.year}</span></div>}
+            <div class="bt">{titleOf(b, lang)}</div><div class="bm">{b.year}</div>
+          </a></article>); })}
+      </div>
+    </div>
+  </section>
+
+  {feed.length > 0 && <div class="wrap"><section class="sec">
+    <div class="sec-head"><h2>{T.videos_title}</h2><a href={SITE.youtubeUrl}>{T.videos_n}</a></div>
+    <div class="videos">
+      {feed.map(v => <div class="video" data-yt={v.id}><button type="button" aria-label={`${T.play}: ${v.title}`} style={`background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`}></button><p lang="sk">{v.title}</p></div>)}
+    </div>
+  </section></div>}
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-yt]').forEach(el => el.querySelector('button')?.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${el.dataset.yt}?autoplay=1`; f.allow = 'autoplay; encrypted-media'; f.allowFullscreen = true; f.title = el.querySelector('p')?.textContent || '';
+      el.querySelector('button')!.replaceWith(f);
+    }));
+  </script>
 </Base>
