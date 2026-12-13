@@ -7,7 +7,7 @@ import { SITE } from '../site.config';
 import fs from 'node:fs';
 const { lang } = Astro.props as { lang: Lang };
 const T = t(lang);
-const latest = PUBLIC.filter(w => w.status !== 'manuscript' && w.type !== 'ina' && w.type !== 'video').slice(0, 6);
+const latest = PUBLIC.filter(w => w.status !== 'manuscript' && w.type !== 'ina' && w.type !== 'video').slice(0, 3);
 const periodSub = PERIOD_SUB[lang];
 const pc = Object.keys(PERIODS).map(k => ({ k, n: PUBLIC.filter(w => w.periods.includes(k)).length }));
 const books = PUBLIC.filter(w => w.type === 'kniha').sort((a, b) => b.year - a.year);
@@ -17,24 +17,29 @@ try { feed = JSON.parse(fs.readFileSync('src/data/videos.json', 'utf8')).slice(0
 const searchUrl = url(lang, { key: 'search' });
 ---
 <Base lang={lang} route={{ key: 'home' }}>
-  <div class="band">
-    <div class="wrap hero2">
+  <div class="folio">
+    <div class="wrap opening">
       <div>
+        <a class="byline" href={url(lang,{key:'about'})}>{SITE.authorFull} ↗</a>
         <h1>{T.hero_title}</h1>
-        <p class="lead">{T.hero_lead}</p>
+        <p>{lang === 'sk' ? 'V urbároch, obecných účtoch a súdnych spisoch skúmam, ako žili ľudia na Kysuciach v 17. až 19. storočí.' : T.hero_lead}</p>
+        <div class="actions">
+          <a href={url(lang,{key:'works'})}>{T.all_n(PUBLIC.length)} →</a>
+          <a href={searchUrl}>{T.nav_search}</a>
+          <a href="#atlas">{T.map_link} ↓</a>
+        </div>
       </div>
-      <div><Map lang={lang} dark /></div>
+      <div class="editions">
+        <div class="volumes">
+          {books.filter(b => cover(b.id)).slice(0,2).map(b => (
+            <a href={url(lang,{key:'work',id:b.id})}><img src={cover(b.id)!} alt={titleOf(b,lang)} /></a>
+          ))}
+        </div>
+        <a class="catalogue" href={url(lang,{key:'books'})}>{T.nav_books} <span>→</span></a>
+      </div>
     </div>
   </div>
-
-  <div class="wrap">
-    <section class="sec">
-      <div class="sec-head"><h2>{T.browse_periods}</h2><a href={url(lang, { key: 'works' })}>{T.all_n(PUBLIC.length)}</a></div>
-      <div class="periods">
-        {pc.map(p => <a class="period" style={`--n:${p.n}`} href={url(lang, { key: 'period', id: p.k })}><span class="n">{p.n}</span><strong>{label(lang, 'periods', p.k)}</strong><span>{periodSub[p.k]}</span></a>)}
-      </div>
-    </section>
-
+  <div class="wrap journal">
     <section class="sec">
       <div class="sec-head"><h2>{T.latest_works}</h2><a href={url(lang, { key: 'works' })}>{T.show_all}</a></div>
       <div class="cards">
@@ -46,7 +51,16 @@ const searchUrl = url(lang, { key: 'search' });
           </a>))}
       </div>
     </section>
-
+    <section class="sec">
+      <div class="sec-head"><h2>{T.browse_periods}</h2><a href={url(lang, { key: 'works' })}>{T.all_n(PUBLIC.length)}</a></div>
+      <div class="periods">
+        {pc.map(p => <a class="period" style={`--n:${p.n}`} href={url(lang, { key: 'period', id: p.k })}><span class="n">{p.n}</span><strong>{label(lang, 'periods', p.k)}</strong><span>{periodSub[p.k]}</span></a>)}
+      </div>
+    </section>
+    <section class="sec" id="atlas">
+      <div class="sec-head"><h2>{T.map_link}</h2><a href={url(lang,{key:'places'})}>{T.nav_places} →</a></div>
+      <Map lang={lang} />
+    </section>
     <section class="sec">
       <div class="sec-head"><h2>{T.themes}</h2></div>
       <div class="tiles">
@@ -59,7 +73,6 @@ const searchUrl = url(lang, { key: 'search' });
       </div>
     </section>
   </div>
-
   <section class="band shelf-band">
     <div class="wrap">
       <div class="sec-head"><h2>{T.nav_books}</h2><span>{T.books_n(books.length)}</span></div>
@@ -73,7 +86,6 @@ const searchUrl = url(lang, { key: 'search' });
       </div>
     </div>
   </section>
-
   {feed.length > 0 && <div class="wrap"><section class="sec">
     <div class="sec-head"><h2>{T.videos_title}</h2><a href={SITE.youtubeUrl}>{T.videos_n}</a></div>
     <div class="videos">
@@ -88,3 +100,25 @@ const searchUrl = url(lang, { key: 'search' });
     }));
   </script>
 </Base>
+
+<style>
+  .folio { background:#f6f2e8; color:#132e3b; border-bottom:1px solid #d5ccba; }
+  .opening { display:grid; grid-template-columns:1.28fr 1fr; align-items:center; gap:7%; padding-block:clamp(2rem,5vw,5rem); }
+  .folio .byline,.catalogue { color:#854321; font:700 .88rem var(--sans); text-transform:uppercase; letter-spacing:.12em; }
+  .opening h1 { font-size:clamp(2.6rem,6vw,5.25rem); line-height:.97; font-weight:500; letter-spacing:-.035em; margin:1.25rem 0; color:inherit; text-wrap:balance; overflow-wrap:anywhere; }
+  .opening p { font-size:1.18rem; line-height:1.5; max-width:32rem; color:#40525a; }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; margin-top:1.6rem; font:700 1rem var(--sans); }
+  .actions a:first-child { background:#103548; color:white; padding:.75rem 1.15rem; border-radius:3px; }
+  .actions a:first-child:hover { background:#854321; }
+  .volumes { display:flex; justify-content:center; align-items:center; gap:6%; padding:9% 5%; background:radial-gradient(ellipse at top left,#eae1cf,#cec1a8); }
+  .volumes a { width:42%; box-shadow:3px 4px 2px #59462e66, 8px 14px 20px #38281640; }
+  .volumes img { display:block; width:100%; height:auto; }
+  .volumes a:hover { transform:translateY(-4px); }
+  .catalogue { display:flex; justify-content:space-between; padding:.8rem 0; border-bottom:1px solid #c8b99f; }
+  .journal .sec { padding-block:2rem; }
+  .journal .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.6rem; }
+  .journal .card { background:none; border:0; border-top:2px solid #a4774d; border-radius:0; box-shadow:none; padding:1rem 0; }
+  .journal .card:hover .ct { text-decoration:underline; }
+  #atlas { scroll-margin-top:6rem; }
+  @media(max-width:800px){ .opening { grid-template-columns:100%; gap:2rem; } .editions { width:100%; max-width:26rem; margin:auto; } }
+</style>
