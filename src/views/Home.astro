@@ -5,6 +5,7 @@ import { url, t, PERIOD_SUB, type Lang } from '../i18n/ui';
 import { PUBLIC, THEMES, PERIODS, label, titleOf, hintOf } from '../lib/data';
 import { SITE } from '../site.config';
 import fs from 'node:fs';
+import landscape from './krajina.jpg';
 const { lang } = Astro.props as { lang: Lang };
 const T = t(lang);
 const latest = PUBLIC.filter(w => w.status !== 'manuscript' && w.type !== 'ina' && w.type !== 'video').slice(0, 3);
@@ -14,32 +15,34 @@ const books = PUBLIC.filter(w => w.type === 'kniha').sort((a, b) => b.year - a.y
 const cover = (id: string) => fs.existsSync(`public/covers/${id}.webp`) ? `/covers/${id}.webp` : null;
 let feed: { id: string; title: string }[] = [];
 try { feed = JSON.parse(fs.readFileSync('src/data/videos.json', 'utf8')).slice(0, 3); } catch { }
-const searchUrl = url(lang, { key: 'search' });
+const featured = books.find(b => b.id === 'pat-panstiev');
+const sk = lang === 'sk';
 ---
-<Base lang={lang} route={{ key: 'home' }}>
-  <div class="folio">
-    <div class="wrap opening">
-      <div>
-        <a class="byline" href={url(lang,{key:'about'})}>{SITE.authorFull} ↗</a>
-        <h1>{T.hero_title}</h1>
-        <p>{lang === 'sk' ? 'V urbároch, obecných účtoch a súdnych spisoch skúmam, ako žili ľudia na Kysuciach v 17. až 19. storočí.' : T.hero_lead}</p>
-        <div class="actions">
-          <a href={url(lang,{key:'works'})}>{T.all_n(PUBLIC.length)} →</a>
-          <a href={searchUrl}>{T.nav_search}</a>
-          <a href="#atlas">{T.map_link} ↓</a>
-        </div>
+<Base lang={lang} route={{key:'home'}}>
+  <div class="edition">
+    <section class="opening">
+      <h1>Marián <em>Liščák</em></h1>
+      <img src={landscape.src} width={landscape.width} height={landscape.height} alt="" fetchpriority="high"/>
+      <div class="caption">
+        <a href={url(lang,{key:'about'})}>{sk?'Historik  /  Kysuce':T.nav_about}</a>
+        <a href="#selection">{sk?'Výber z práce':T.nav_works} ↓</a>
       </div>
-      <div class="editions">
-        <div class="volumes">
-          {books.filter(b => cover(b.id)).slice(0,2).map(b => (
-            <a href={url(lang,{key:'work',id:b.id})}><img src={cover(b.id)!} alt={titleOf(b,lang)} /></a>
-          ))}
+    </section>
+    <div class="wrap journal" id="selection">
+      {featured && <section class="feature">
+        <div class="plate"><span class="rubric">01　/　{sk?'Z výskumu':T.nav_works}</span>
+          {cover(featured.id) && <a href={url(lang,{key:'work',id:featured.id})}><img src={cover(featured.id)} alt={featured.title}/></a>}
         </div>
-        <a class="catalogue" href={url(lang,{key:'books'})}>{T.nav_books} <span>→</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap journal">
+        <div>
+          <h2>{sk ? <>Ako sa žilo na<br/><em>piatich panstvách?</em></> : titleOf(featured,lang)}</h2>
+          <p>{sk?'Čo museli poddaní odovzdávať zemepánovi? Kto rozhodoval v ich sporoch? V knihe Päť panstiev skúmam, ako sa po zavedení urbára menil život ľudí na severe Trenčianskej stolice.':T.hero_lead}</p>
+          <a class="read" href={url(lang,{key:'work',id:featured.id})}>{sk?'O knihe Päť panstiev':T.nav_books} ↗</a>
+        </div>
+      </section>}
+      <section class="index">
+        <div class="sec-head"><h2 class="rubric">02　/　{T.nav_books}</h2><a href={url(lang,{key:'books'})}>{T.show_all} ↗</a></div>
+        {books.slice(0,4).map(b=><a class="entry" href={url(lang,{key:'work',id:b.id})}><small>{b.year}</small><span>{sk?b.title.split(/ – |: |\. /)[0]:titleOf(b,lang)}</span><span aria-hidden="true">↗</span></a>)}
+      </section>
     <section class="sec">
       <div class="sec-head"><h2>{T.latest_works}</h2><a href={url(lang, { key: 'works' })}>{T.show_all}</a></div>
       <div class="cards">
@@ -73,25 +76,13 @@ const searchUrl = url(lang, { key: 'search' });
       </div>
     </section>
   </div>
-  <section class="band shelf-band">
-    <div class="wrap">
-      <div class="sec-head"><h2>{T.nav_books}</h2><span>{T.books_n(books.length)}</span></div>
-      <div class="shelf">
-        {books.map((b, i) => { const c = cover(b.id); return (
-          <article class="book"><a href={url(lang, { key: 'work', id: b.id })}>
-            {c ? <div class="cover img"><img src={c} alt="" loading="lazy" /></div>
-               : <div class={`cover c${i % 5}`} aria-hidden="true"><span class="ct" lang="sk">{b.title.split(/ – |: |\. /)[0]}</span><span class="ca">{b.year}</span></div>}
-            <div class="bt">{titleOf(b, lang)}</div><div class="bm">{b.year}</div>
-          </a></article>); })}
-      </div>
-    </div>
-  </section>
   {feed.length > 0 && <div class="wrap"><section class="sec">
     <div class="sec-head"><h2>{T.videos_title}</h2><a href={SITE.youtubeUrl}>{T.videos_n}</a></div>
     <div class="videos">
       {feed.map(v => <div class="video" data-yt={v.id}><button type="button" aria-label={`${T.play}: ${v.title}`} style={`background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)`}></button><p lang="sk">{v.title}</p></div>)}
     </div>
   </section></div>}
+  </div>
   <script>
     document.querySelectorAll<HTMLElement>('[data-yt]').forEach(el => el.querySelector('button')?.addEventListener('click', () => {
       const f = document.createElement('iframe');
@@ -101,24 +92,47 @@ const searchUrl = url(lang, { key: 'search' });
   </script>
 </Base>
 
-<style>
-  .folio { background:#f6f2e8; color:#132e3b; border-bottom:1px solid #d5ccba; }
-  .opening { display:grid; grid-template-columns:1.28fr 1fr; align-items:center; gap:7%; padding-block:clamp(2rem,5vw,5rem); }
-  .folio .byline,.catalogue { color:#854321; font:700 .88rem var(--sans); text-transform:uppercase; letter-spacing:.12em; }
-  .opening h1 { font-size:clamp(2.6rem,6vw,5.25rem); line-height:.97; font-weight:500; letter-spacing:-.035em; margin:1.25rem 0; color:inherit; text-wrap:balance; overflow-wrap:anywhere; }
-  .opening p { font-size:1.18rem; line-height:1.5; max-width:32rem; color:#40525a; }
-  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem 1.4rem; margin-top:1.6rem; font:700 1rem var(--sans); }
-  .actions a:first-child { background:#103548; color:white; padding:.75rem 1.15rem; border-radius:3px; }
-  .actions a:first-child:hover { background:#854321; }
-  .volumes { display:flex; justify-content:center; align-items:center; gap:6%; padding:9% 5%; background:radial-gradient(ellipse at top left,#eae1cf,#cec1a8); }
-  .volumes a { width:42%; box-shadow:3px 4px 2px #59462e66, 8px 14px 20px #38281640; }
-  .volumes img { display:block; width:100%; height:auto; }
-  .volumes a:hover { transform:translateY(-4px); }
-  .catalogue { display:flex; justify-content:space-between; padding:.8rem 0; border-bottom:1px solid #c8b99f; }
-  .journal .sec { padding-block:2rem; }
-  .journal .cards { grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1.6rem; }
-  .journal .card { background:none; border:0; border-top:2px solid #a4774d; border-radius:0; box-shadow:none; padding:1rem 0; }
-  .journal .card:hover .ct { text-decoration:underline; }
-  #atlas { scroll-margin-top:6rem; }
-  @media(max-width:800px){ .opening { grid-template-columns:100%; gap:2rem; } .editions { width:100%; max-width:26rem; margin:auto; } }
+<style is:global>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+body:has(.edition){--ink:#191817;--river:#912d18;--spruce:#912d18;--paper:#fff;--paper-2:#f6f4f1;--rule:#ccc9c5;--display:'Instrument Serif','Times New Roman',serif;background:white}
+body:has(.edition) .site-head{background:white;border:0}
+body:has(.edition) .site-head .wrap,.edition .wrap{width:92%;max-width:1450px;padding-inline:0}
+body:has(.edition) .site-head .wrap{border-bottom:1px solid #777}
+body:has(.edition) .brand{width:65px;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%2076%22%3E%3Cpath%20fill%3D%22%23992912%22%20d%3D%22M1%2061q10-1%2014-13L30%2010q1-5-9-5l1-2h22l2%2042L77%203h19l-1%202q-9%200-11%207L65%2060q29%208%2043-18h3q-10%2033-48%2024C42%2061%2030%2063%2018%2073q7-13%2034-14L71%2013%2034%2063h-2l-2-45-12%2032q-4%2010%205%2011l-1%202H0Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+body:has(.edition) .brand img,body:has(.edition) .brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+body:has(.edition) .nav> a,body:has(.edition) .nav summary,body:has(.edition) .menu-toggle{color:#161616}
+body:has(.edition) .nav> a:hover,body:has(.edition) .nav summary:hover{color:#992912;background:#f6f4f1}
+body:has(.edition) .nav>a:first-child{display:none}
+.edition{color:#191817;font-family:var(--sans)}
+.edition .opening{position:relative;isolation:isolate}
+.edition .opening h1{position:relative;z-index:1;text-align:center;font:400 16.3vw/1.1 var(--display);letter-spacing:-.043em;margin:0;padding:1.6vw 0 0;color:#10100f;white-space:nowrap;transform:scaleX(.93)}
+.edition .opening img{display:block;width:100%;height:auto;margin-top:-6vw;mask-image:linear-gradient(transparent,#000 17%)}
+.edition .caption{position:absolute;bottom:0;width:100%;display:flex;align-items:center;justify-content:space-between;padding:6vw 4% 2.4vw;background:linear-gradient(transparent,#000b)}
+.edition .caption a{color:white;text-decoration:none}
+.edition .caption a:first-child,.edition .rubric{font:700 .88rem var(--sans);text-transform:uppercase;letter-spacing:.18em}
+.edition .rubric{color:#992912;margin:0}
+.edition .feature{display:grid;grid-template-columns:34% 1fr;gap:4%;padding:4vw 0;align-items:start}
+.edition .plate img{width:48%;max-width:210px;margin:2rem auto 0;display:block;box-shadow:2px 6px 12px #0002}
+.edition .feature h2{font:400 clamp(2.4rem,6.6vw,6.4rem)/1 var(--display);letter-spacing:-.025em;margin:0 0 1.4rem;color:#171615;text-wrap:balance}
+.edition .feature em,.edition .entry:hover{color:#992912}
+.edition .feature p{font-size:clamp(1rem,1.8vw,1.45rem);max-width:53ch;line-height:1.4}
+.edition .read,.edition .sec-head a{color:#191817;text-decoration:underline;text-underline-offset:5px}
+.edition .index{border-block:1px solid #777;padding-top:1.6rem}
+.edition .entry{display:grid;grid-template-columns:15% 1fr auto;align-items:center;gap:1rem;text-decoration:none;color:#181818;border-top:1px solid #bbb;padding:1rem 0}
+.edition .entry span:first-of-type{font:400 clamp(1.65rem,3.8vw,3.7rem)/1.1 var(--display)}
+.edition .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.edition :is(.card,.tile,.period){border-radius:0;box-shadow:none}
+.edition .card{border:0;border-top:1px solid #999;padding-inline:0}
+.edition .sec-head h2:not(.rubric){font:400 clamp(2rem,4vw,4rem)/1 var(--display)}
+@media(max-width:740px){
+.edition .opening img{height:56vw;object-fit:cover}
+.edition .caption{font-size:.92rem;padding-bottom:1rem}
+.edition .caption a:first-child,.edition .rubric{font-size:.72rem;letter-spacing:.1em}
+.edition .feature{display:block;padding:2rem 0}
+.edition .plate img{float:right;width:21%;margin:0 0 1rem .7rem}
+.edition .feature h2{font-size:9vw;margin-top:1.2rem}
+.edition .feature p{clear:both}
+.edition .entry{gap:.4rem}
+}
 </style>
+
