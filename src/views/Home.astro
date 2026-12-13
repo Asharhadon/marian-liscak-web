@@ -12,10 +12,14 @@ const latest = PUBLIC.filter(w => w.status !== 'manuscript' && w.type !== 'ina' 
 const periodSub = PERIOD_SUB[lang];
 const pc = Object.keys(PERIODS).map(k => ({ k, n: PUBLIC.filter(w => w.periods.includes(k)).length }));
 const books = PUBLIC.filter(w => w.type === 'kniha').sort((a, b) => b.year - a.year);
-const cover = (id: string) => fs.existsSync(`public/covers/${id}.webp`) ? `/covers/${id}.webp` : null;
+const cover = (id: string) => fs.existsSync(`public/covers/${id}.webp`) ? `/covers/${id}.webp` : fs.existsSync(`public/covers/${id}.jpg`) ? `/covers/${id}.jpg` : null;
 let feed: { id: string; title: string }[] = [];
 try { feed = JSON.parse(fs.readFileSync('src/data/videos.json', 'utf8')).slice(0, 3); } catch { }
 const featured = books.find(b => b.id === 'pat-panstiev');
+const selection = books.filter(b => b.id !== featured?.id)
+  .map(b => ({ b, image: cover(b.id) }))
+  .sort((a,b) => Number(!!b.image) - Number(!!a.image))
+  .slice(0,4).sort((a,b) => b.b.year - a.b.year);
 const sk = lang === 'sk';
 ---
 <Base lang={lang} route={{key:'home'}}>
@@ -39,9 +43,19 @@ const sk = lang === 'sk';
           <a class="read" href={url(lang,{key:'work',id:featured.id})}>{sk?'O knihe Päť panstiev':T.nav_books} ↗</a>
         </div>
       </section>}
-      <section class="index">
-        <div class="sec-head"><h2 class="rubric">02　/　{T.nav_books}</h2><a href={url(lang,{key:'books'})}>{T.show_all} ↗</a></div>
-        {books.slice(0,4).map(b=><a class="entry" href={url(lang,{key:'work',id:b.id})}><small>{b.year}</small><span>{sk?b.title.split(/ – |: |\. /)[0]:titleOf(b,lang)}</span><span aria-hidden="true">↗</span></a>)}
+      <section class="index" aria-labelledby="book-heading">
+        <div class="sec-head"><h2 class="rubric" id="book-heading">02　/　{T.nav_books}</h2><a href={url(lang,{key:'books'})}>{sk?'Všetky knihy':T.show_all} ({books.length}) ↗</a></div>
+        <div class="book-selection">
+          {selection.map(({b,image})=>{
+            const title=titleOf(b,lang);
+            const short=title.split(/ – |: |\. /)[0];
+            return <a class="volume" href={url(lang,{key:'work',id:b.id})} aria-label={title}>
+              <span class="jacket">{image ? <img src={image} alt="" loading="lazy"/> : <span>{short}</span>}</span>
+              <span class="date">{b.year}<span aria-hidden="true">↗</span></span>
+              <span class="volume-title">{short}</span>
+            </a>
+          })}
+        </div>
       </section>
     <section class="sec">
       <div class="sec-head"><h2>{T.latest_works}</h2><a href={url(lang, { key: 'works' })}>{T.show_all}</a></div>
@@ -93,16 +107,6 @@ const sk = lang === 'sk';
 </Base>
 
 <style is:global>
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
-body:has(.edition){--ink:#191817;--river:#912d18;--spruce:#912d18;--paper:#fff;--paper-2:#f6f4f1;--rule:#ccc9c5;--display:'Instrument Serif','Times New Roman',serif;background:white}
-body:has(.edition) .site-head{background:white;border:0}
-body:has(.edition) .site-head .wrap,.edition .wrap{width:92%;max-width:1450px;padding-inline:0}
-body:has(.edition) .site-head .wrap{border-bottom:1px solid #777}
-body:has(.edition) .brand{width:65px;height:46px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20116%2076%22%3E%3Cpath%20fill%3D%22%23992912%22%20d%3D%22M1%2061q10-1%2014-13L30%2010q1-5-9-5l1-2h22l2%2042L77%203h19l-1%202q-9%200-11%207L65%2060q29%208%2043-18h3q-10%2033-48%2024C42%2061%2030%2063%2018%2073q7-13%2034-14L71%2013%2034%2063h-2l-2-45-12%2032q-4%2010%205%2011l-1%202H0Z%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
-body:has(.edition) .brand img,body:has(.edition) .brand>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-body:has(.edition) .nav> a,body:has(.edition) .nav summary,body:has(.edition) .menu-toggle{color:#161616}
-body:has(.edition) .nav> a:hover,body:has(.edition) .nav summary:hover{color:#992912;background:#f6f4f1}
-body:has(.edition) .nav>a:first-child{display:none}
 .edition{color:#191817;font-family:var(--sans)}
 .edition .opening{position:relative;isolation:isolate}
 .edition .opening h1{position:relative;z-index:1;text-align:center;font:400 16.3vw/1.1 var(--display);letter-spacing:-.043em;margin:0;padding:1.6vw 0 0;color:#10100f;white-space:nowrap;transform:scaleX(.93)}
@@ -118,8 +122,18 @@ body:has(.edition) .nav>a:first-child{display:none}
 .edition .feature p{font-size:clamp(1rem,1.8vw,1.45rem);max-width:53ch;line-height:1.4}
 .edition .read,.edition .sec-head a{color:#191817;text-decoration:underline;text-underline-offset:5px}
 .edition .index{border-block:1px solid #777;padding-top:1.6rem}
-.edition .entry{display:grid;grid-template-columns:15% 1fr auto;align-items:center;gap:1rem;text-decoration:none;color:#181818;border-top:1px solid #bbb;padding:1rem 0}
-.edition .entry span:first-of-type{font:400 clamp(1.65rem,3.8vw,3.7rem)/1.1 var(--display)}
+.book-selection{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(1rem,2.4vw,2.5rem);padding:0 0 2.5rem}
+.volume{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.jacket{display:grid;place-items:center;aspect-ratio:1.04;background:#f4f1eb;padding:10%;min-height:0;position:relative}
+.volume:nth-child(even) .jacket{background:#eeefec}
+.jacket img{position:absolute;height:80%;width:78%;object-fit:contain;filter:drop-shadow(3px 6px 5px #261a1233)}
+.jacket>span{display:grid;place-items:center;background:var(--river);color:white;width:80%;height:100%;text-align:center;padding:8%;font:italic 1.5rem/1.1 var(--display)}
+.volume .date{display:flex;align-items:center;justify-content:space-between;font:700 .95rem var(--sans);letter-spacing:.07em;color:var(--river);border-bottom:1px solid var(--rule);padding:.65rem 0}
+.volume .date span{font-size:1.25rem}
+.volume-title{font:400 clamp(1.45rem,2.45vw,2.6rem)/1.1 var(--display);padding-top:.6rem;overflow-wrap:anywhere}
+.volume:is(:hover,:focus-visible) .volume-title{color:var(--river)}
+@media(prefers-reduced-motion:no-preference){.jacket img{transition:transform .28s}.volume:is(:hover,:focus-visible) img{transform:translateY(-3%) rotate(-2deg)}}
+@media(max-width:850px){.book-selection{grid-template-columns:repeat(2,minmax(0,1fr))}.jacket{aspect-ratio:.86}}
 .edition .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
 .edition :is(.card,.tile,.period){border-radius:0;box-shadow:none}
 .edition .card{border:0;border-top:1px solid #999;padding-inline:0}
@@ -135,4 +149,5 @@ body:has(.edition) .nav>a:first-child{display:none}
 .edition .entry{gap:.4rem}
 }
 </style>
+
 
