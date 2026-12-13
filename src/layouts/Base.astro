@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import './editorial.css';
+import monogram from './ml.svg?url';
+import favicon from './ml-icon.svg?url';
 import Nav from '../components/Nav.astro';
 import { LANGS, url, t, type Lang, type Route } from '../i18n/ui';
 import { SITE } from '../site.config';
@@ -21,7 +24,7 @@ const canonical = new URL(alt(lang), SITE.url).href;
   <link rel="canonical" href={canonical} />
   {LANGS.map(l => <link rel="alternate" hreflang={l} href={new URL(alt(l), SITE.url).href} />)}
   <link rel="alternate" hreflang="x-default" href={new URL(alt('sk'), SITE.url).href} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href={favicon} type="image/svg+xml" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={desc} />
   <meta property="og:type" content="website" />
@@ -29,20 +32,30 @@ const canonical = new URL(alt(lang), SITE.url).href;
   {noindex && <meta name="robots" content="noindex" />}
   <slot name="head" />
 </head>
-<body>
+<body id="top" class="author-site" data-view={route.key}>
   <a class="skip" href="#main">{T.skip}</a>
   <Nav lang={lang} route={route} altRoutes={altRoutes} />
   <main id="main" data-pagefind-body={route.key === 'work' || route.key === 'about' ? '' : undefined}>
     <slot />
   </main>
-  <footer class="site-foot">
+  <footer class="colophon">
     <div class="wrap">
-      <span>{T.footer}</span>
-      <span>
-        <a href={SITE.youtubeUrl}>YouTube</a>
-        {SITE.orcid && <> · <a href={`https://orcid.org/${SITE.orcid}`}>ORCID</a></>}
-        {SITE.academia && <> · <a href={SITE.academia}>Academia.edu</a></>}
-      </span>
+      <div class="signature">
+        <a href={url(lang,{key:'home'})}><img src={monogram} width="82" height="54" alt="" />Marián <em>Liščák</em></a>
+        <a href="#top" class="up" aria-label={T.nav_home + ' ↑'}>↑</a>
+      </div>
+      <div class="references">
+        <div><a href={url(lang,{key:'works'})}>{T.nav_works}</a>
+          <a href={url(lang,{key:'books'})}>{T.nav_books}</a>
+          <a href={url(lang,{key:'bibliography'})}>{T.bibliography}</a></div>
+        <div><a href={url(lang,{key:'places'})}>{T.map_link}</a>
+          <a href={url(lang,{key:'videos'})}>{T.nav_videos}</a>
+          <a href={url(lang,{key:'about'})}>{T.nav_about}</a></div>
+        <div><a href={SITE.youtubeUrl}>YouTube ↗</a>
+          {SITE.orcid && <a href={`https://orcid.org/${SITE.orcid}`}>ORCID ↗</a>}
+          {SITE.academia && <a href={SITE.academia}>Academia.edu ↗</a>}</div>
+      </div>
+      <div class="rights"><span>{T.footer}</span><a href={url(lang,{key:'search'})}>{T.nav_search} →</a></div>
     </div>
   </footer>
   <script>
@@ -59,3 +72,4 @@ const canonical = new URL(alt(lang), SITE.url).href;
   </script>
 </body>
 </html>
+
